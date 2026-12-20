@@ -10,17 +10,28 @@ table{width:100%;border-collapse:collapse;line-height:1.56}th,td{text-align:left
 [hidden]{display:none!important}@media(max-width:960px){.hero article{width:65%}.hero p{max-width:21em}.card img{aspect-ratio:1.75/1}.trio{gap:1em}.table{overflow:auto}header{padding-top:.6em}.hero:before{content:'';position:absolute;inset:0 40% 0 0;background:#fff1df73;z-index:1}.hero article{z-index:2}.hero>img{object-position:40% 50%}.cards{gap:1.2em}}
 @media(max-width:740px){body{width:92%}header{gap:.35em}nav{width:100%;justify-content:space-between}nav a{padding:.4em 0 .6em;font-size:.95em}.hero{margin-top:1em;display:block}.hero:before{display:none}.hero>img{position:static;display:block;height:230px;object-position:80% center}.hero article{width:100%;padding:1.5em}.hero h1{font-size:2.15rem}.hero h1 br{display:none}.hero p{max-width:100%}.tag{top:188px;right:10px;bottom:auto}.cards,.trio,.cols,.callout{grid-template-columns:1fr}.card img{aspect-ratio:2.35}.titlebar{margin-top:1.6em}.callout{padding:1.4em;gap:.7em}.btns{font-size:.92em}.table table{min-width:760px}.answer{padding-right:0}.hero button,.hero .btn{font-size:.95em}.trio{gap:.2em}}@media print{@page{size:A4 landscape;margin:9mm}body{width:100%;background:white;padding:0;font-size:10pt}header,body main:not(#live),#live>:not(#sheet),footer,#sheet button,.noprint{display:none!important}body #live{display:block!important}h2{font-size:18pt}h3{font-size:12pt}.titlebar{margin:0 0 .5em}.trio>div{padding:.7em 0}.trio p{margin-top:.1em}th,td{padding:.46em .6em}th{color:#15262a;background:#eee}.table{overflow:visible}a{color:inherit;text-decoration:none}.table td:last-child{min-width:10em}#sheet .compact{font-size:9pt}}
 .route{margin:.4rem 0 1.4rem;padding:1.05em 1.1em;background:#f3eee3;border-radius:8px;justify-content:space-between;line-height:1.32;font-weight:700}.route a{text-decoration:none}.route a:hover{text-decoration:underline}@media print{.route{font-size:9pt;padding:.6em 1em;margin:0 0 .35em}.trio{margin-bottom:.45em}td{padding:.38em .5em}}@media(max-width:740px){.route{justify-content:start}}
+.handouts{display:flex;gap:.95em 2rem;align-items:center;flex-wrap:wrap;margin-top:1.25em;border-bottom:1px solid var(--line);padding-bottom:1.25em}.handouts a{font-weight:700;text-decoration:none;display:inline-flex;align-items:baseline;gap:.55em}.handouts a:hover{text-decoration:underline}.handouts small{font-weight:500;font-size:.86em}.handouts b{color:var(--red)}.handouts+.titlebar{margin-top:1.4em}
+@media(max-width:740px){.handouts{display:grid;gap:.58em}.handouts a{justify-content:space-between}.handouts b{font-size:.9em}}
 </style></head>
 <body>
 <header><div class="brand"><i></i>AI 创作课 <span>教师工作台</span></div><nav><a href="#trial">试教</a><a href="#live">正式上课</a><a href="#setup">电脑准备</a><a href="#help">常见问题</a></nav></header>
 <main id="trial">
 <section class="hero"><img src="materials/hero.jpg" alt="小澈设计的红翼机甲零翼"><article><small>半天体验课　 /　 3 位老师　 4 位创作者</small><h1>先跟小澈<br><b>走一遍。</b></h1><p>看完先别解释。请旁边的老师说出游戏名、主角名、怎么赢，以及它怎样帮人学数学。</p><div class="btns"><button class="primary" data-video="demo">▶　看示范片　1:21</button><a class="btn ghost" href="#live">开始上课　↗</a></div></article><span class="tag">虚构作品　/　《余焰归航》 · 零翼</span></section>
+<section class="handouts" aria-label="教师资料"><b>教师资料</b>
+<a target="_blank" href="materials/AI创作课_课前使用注意事项.pdf">课前注意事项 <small>1 页 PDF ↗</small></a>
+<a target="_blank" href="materials/教师逐页带课指南.pdf">逐页带课指南 <small>13 页 PDF ↗</small></a>
+<a href="materials/AI创作课_课堂投屏与教师备注.pptx" download>课堂 PowerPoint <small>22 页含教师备注 ↓</small></a>
+</section>
 <div class="titlebar"><h2>三位老师，先各自试一遍</h2><a href="#setup">第一次使用，先检查电脑 →</a></div>
 <div class="cards">
 <article class="card"><img src="materials/game.jpg" alt="俯视港口撤离实机"><h3><span class="num">01</span>驾驶零翼，带回数据芯</h3><p>先按「开启行动」。用 WASD 移动，按住 J 开火，空格俯冲。普通版拿一枚就能撤，挑战版还得多冒一次险。冲入绿圈守住一秒。</p><div class="btns"><a href="materials/easy.html" target="_blank">普通版</a><a href="materials/play.html" target="_blank">挑战版</a><button class="textbtn" data-video="game">看实录</button></div></article>
 <article class="card"><img src="studio/slides/return.jpg" alt="零翼在作业本旁"><h3><span class="num">02</span>让零翼找出同一个错处</h3><p>打开默认初一示范。看两次去括号的第二项，点「看错因」。先填 6、4，核对后点「换题练」，再填 6、5。看练习记录，分清独立答对和用过提示。</p><a target="_blank" href="studio/coach.html">打开学习伙伴　↗</a></article>
 <article class="card"><img style="object-position:center 25%" src="studio/slides/wing.jpg" alt="从游戏机甲到电影化角色"><h3><span class="num">03</span>亲手发布一部作品</h3><p>打开发布台，点「演练示范」，读七段稿。再导入下方演练素材，试一次真正的导出。给没参与的人看，请他复述孩子做了什么。</p><a target="_blank" href="studio/release.html">打开发布台　↗</a></article>
 </div>
+<details><summary>备课先看这三张图　分工、追问和投屏画面</summary><div class="answer">
+<p class="btns"><a href="materials/AI创作课_课前使用注意事项.png" target="_blank">课前提醒图片版</a><a href="materials/教师带课示例_第7和8页.png" target="_blank">第 7、8 页师生对话</a><a href="materials/课堂投屏选页.jpg" target="_blank">八张课堂画面</a></p>
+<p>三位老师试教时先看样片。正式开课先问孩子最想重玩哪一局，建议等到第 19 页再放样片。使用 PowerPoint 时选演讲者视图，学生只看幻灯片。十种画风、样片和分步揭晓在网页「课堂投屏」里。</p>
+</div></details>
 <details><summary>跟片实操　怎样用随包素材合成小澈的短片？</summary><div class="answer">
 <ol><li>在发布台点「导入作品」→「选择 release.json」。文件选择器进入解压目录中的 <b>materials</b>，选择 <a href="materials/brief.json" download>brief.json</a>。文件会自动生成七段发布稿。这是完成采访后保存的虚构样本。</li>
 <li>依次载入游戏实机 <b>game.mp4</b>、角色定稿 <b>hero.jpg</b> 和 Flow 镜头 <b>transition.mp4</b>。先在实机中看懂玩法，再让零翼走到作业本上，最后看练习结果。</li>
@@ -41,7 +52,7 @@ table{width:100%;border-collapse:collapse;line-height:1.56}th,td{text-align:left
 <div class="callout"><h2>彩排结束前</h2><div><p>三位都能带出一条原创规则，都能分清“提示后答对”和“独立答对”，都能帮学生把自己的游戏介绍明白。</p><a class="btn" href="#live">查看半天流程和分工 →</a></div></div>
 </main>
 <main id="live" hidden><div id="sheet">
-<div class="titlebar"><div><h2>一人一款游戏，一人一次发布</h2><p>菏泽　 /　 五年级、六年级、初一、初三　 /　 13:30 — 17:30</p></div><div class="btns noprint"><button class="btn ghost" onclick="print()">打印分工与流程</button><a class="primary" href="studio/class.html" target="_blank">打开课堂投屏　↗</a></div></div>
+<div class="titlebar"><div><h2>一人一款游戏，一人一次发布</h2><p>菏泽　 /　 五年级、六年级、初一、初三　 /　 13:30 — 17:30</p></div><div class="btns noprint"><a target="_blank" href="materials/教师逐页带课指南.pdf">教师指南</a><a download href="materials/AI创作课_课堂投屏与教师备注.pptx">下载 PPT</a><button class="btn ghost" onclick="print()">打印分工与流程</button><a class="primary" href="studio/class.html" target="_blank">打开课堂投屏　↗</a></div></div>
 <div class="route" aria-label="课堂流程，点击各步打开对应投屏页"><a href="studio/class.html#2" target="_blank">选玩法</a><i aria-hidden="true">→</i><a href="studio/class.html#4" target="_blank">定世界和画风</a><i aria-hidden="true">→</i><a href="studio/class.html#6" target="_blank">画原创主角</a><i aria-hidden="true">→</i><a href="studio/class.html#10" target="_blank">口述生成游戏</a><i aria-hidden="true">→</i><a href="studio/class.html#12" target="_blank">亲手试玩</a><i aria-hidden="true">→</i><a href="studio/class.html#14" target="_blank">精绘主角</a><i aria-hidden="true">→</i><a href="studio/class.html#15" target="_blank">纠错换题</a><i aria-hidden="true">→</i><a href="studio/class.html#19" target="_blank">制作发布片</a><i aria-hidden="true">→</i><a href="studio/class.html#22" target="_blank">上台演示</a></div>
 <div class="trio">
 <div><h3>主讲　·　教师机</h3><p>引导每个人说出自己的点子，决定何时开工和收束。核对考点和学习反馈，主持四场发布。</p></div>
@@ -82,7 +93,7 @@ table{width:100%;border-collapse:collapse;line-height:1.56}th,td{text-align:left
 <div class="btns"><button class="btn" data-copy="flowtext">复制 Flow 转场提示</button><button class="textbtn" data-video="transition">看八秒示范</button></div>
 <p>替换第一句动作就够了。赛车甩尾，飞行员收翼，剑客收剑。画面细节小偏差不必卡住整节课。只要主角认得出、转场讲得通，就把时间留给作者的作品介绍。</p></div></details>
 <details><summary>04　从错题到学习反馈，老师怎么带？</summary><div class="answer">
-<ol><li>学生点「双击开始」→「学习伙伴」→「定制角色」，输入创作昵称、同名主角，选择定稿图。点年级和学过的考点，看「这组题的依据」。优先使用带过程的两次虚构错题。</li><li>问“先看写错的第一步，两次一样吗？”让学生先指出一处证据。只有最终答案时先问思路，两个不同的错误分开处理。</li><li>点「看错因」，试一道关键步骤，核对后点「换题练」。先让孩子自己算，再请他解释。需要提示便点「给我提示」。</li><li>点「看练习记录」→「保存或打印」。选另存 PDF，放进本人的作品目录。换过一题能独立做对，可以说“这次自己做对了”。隔天再用未见过的题检验。</li></ol>
+<ol><li>学生点「双击开始」→「学习伙伴」→「定制角色」，输入创作昵称、同名主角，选择定稿图。点年级和学过的考点，看「这组题的依据」。集体演示用虚构错题。个人环节优先用本人两次带过程的真实错题，没带卷子就用同年级示范题。</li><li>问“先看写错的第一步，两次一样吗？”让学生先指出一处证据。只有最终答案时先问思路，两个不同的错误分开处理。</li><li>点「看错因」，试一道关键步骤，核对后点「换题练」。看过答案的题只作示范。另换一道没见过的题，先让孩子自己算，再请他解释。需要提示便点「给我提示」。</li><li>点「看练习记录」→「保存或打印」。选另存 PDF，放进本人的作品目录。换过一题能独立做对，可以说“这次自己做对了”。隔天再用未见过的题检验。</li></ol>
 <p>要处理新题，按「电脑准备」的技能演练步骤导入本人练习单。对照 <a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220510531636118932.pdf" target="_blank">数学课程标准</a>、<a href="http://hzjy.heze.gov.cn/upload-service/0530/2c908088819842f701819a259ed7001c/WY2097154396642217984.pdf" target="_blank">菏泽教辅推荐目录</a>和孩子实际教材及已学范围。五、六年级单元号参考 2026 秋教材目录，往年公开卷只作题型参考。下面是随包虚构题目的教师答案。</p><div id="bank"></div></div></details>
 <details><summary>05　采访、导出、上台的最后四十分钟</summary><div class="answer"><p><b>前 10 分钟</b>　每人先说自己做的产品，再当场玩给同桌看一次。旁边的老师问“哪条规则是你设计的？如果去掉它，这局会怎样？”再说同一个角色怎样帮他发现错因。</p>
 <p><b>接着 10 分钟</b>　发布台点「复制采访指令」，回原来的游戏对话，补充实际试玩和虚构错题演示的经过。保存 release.json。缺关键信息就补一句，避免填表。回发布台选择「导入作品」，读出七段稿，发现误会就告诉 Codex 重新保存。</p>
@@ -106,6 +117,10 @@ table{width:100%;border-collapse:collapse;line-height:1.56}th,td{text-align:left
 <p style="margin-top:1em">在当前 Codex 对话用 <code>$study-coach</code>，或在 WorkBuddy 选同名技能，粘贴网页复制的请求。新题的照片也从这个对话添加。让它把 <b>练习单.json</b> 写到当前可写的作品目录，回网页导入刚生成的文件。保留请求编号，切勿选错人。</p>
 <p><b>复核要点</b>　原题总长应为 30 米、全程应为 36 千米。两次都把“已知部分求整体”做成了乘法。生成的新题可能不同，请老师先复算。网页中数字判分在本机完成，不能代替对推理步骤的判断。</p>
 </div></details>
+<details open><summary>再用一份真实作业或错卷测试手写识别</summary><div class="answer">
+<p>取获准使用的数学作业或试卷，尽量选同一学生在同一考点的两次作答。每题单拍，拍清题干、图形、手写步骤和答案，遮住姓名、学校和考号。不同学生分开处理。</p>
+<p>进入学习伙伴「我的错题」，选年级，使用照片时文字留空，<b>只点一次「复制请求」</b>，重复点击会换请求编号。保留网页。在 Codex 或 WorkBuddy 的 study-coach 对话里粘贴请求并附照片，生成练习单.json 后回原网页导入。</p>
+<p>逐行对照原卷，核对最先写错的那一步。两个错误原因不同就分开讲。请老师复算一道新题，再对照记录，区分独立完成和提示后完成。关页前点「保存或打印」。<a href="materials/教师逐页带课指南.pdf#page=13" target="_blank">看图解操作 ↗</a></p></div></details>
 <details><summary>装机遇到问题时</summary><div class="answer"><p>电脑上需要有能运行的 Codex 和新版浏览器。WorkBuddy 可作为学习环节的另一入口。打开解压目录的 tools，Mac 用 student-mac.command，Windows 用 student-windows.cmd。系统阻止脚本或没有 Node 时，直接让 Codex 按 README.md 的复制表操作即可。</p><p>技能目录只放课堂版开源代码。无需另外开通模型 API。宿主的登录、使用权限、网络和额度仍需可用。两边都没认出技能时，用 Codex 读取包里的 skills/study-coach/SKILL.md、references/example.json，再执行同一份请求。运行时产生的练习单和作品放在学生机本地。</p></div></details>
 <details><summary>四台学生机怎样同时试？</summary><div class="answer"><p>三人分站，技术助教看两台机器。每台都在临时目录跑同一个小练习，用语音说一句、生成一张图、打开轻量网页、导入一份练习单、预览并导出发布片。逐机核实输出位置。正式开课时使用新对话和空游戏目录。只有教师机接投影，先试片子声音和全屏。现场的网络、账号并发和手写识别以这次彩排为准。</p></div></details>
 </main>

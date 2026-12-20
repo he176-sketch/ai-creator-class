@@ -1,5 +1,8 @@
 {
-  "index.html": "05df9d8790b42c9fe6f9897d4b063d4e7d03256c6bc9a047796952bc7ed00be7",
+  "index.html": "bb9972b12a9644e64a102f11b7355ff6b6a5f0466933181e0e84ca5abc4e6ce6",
+  "materials/AI创作课_课前使用注意事项.pdf": "0f076a2335c3ae7c1f22ec53b55cfbbc9935f8353732bf9aa70007296e00659e",
+  "materials/AI创作课_课前使用注意事项.png": "03ce80c2cc3383a1e0323afe2b1e438d12afdb051f436e0f572e0cd508504bab",
+  "materials/AI创作课_课堂投屏与教师备注.pptx": "d0eb7ec89ce2094a84239c0a8b22de4c24c7505e98a46ac81b638fb2af221631",
   "materials/NotoSansSC-OFL.txt": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
   "materials/Three-LICENSE.txt": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
   "materials/brief.json": "12bed42206978e9a7e71b31f79317a87661e13ba579a4a5c10f7f85f3d2271b0",
@@ -13,6 +16,9 @@
   "materials/questions.json": "7aa43e1ec44404bbd12f163b038516a80c1595c8e8f69e17198d07e30666975d",
   "materials/six.json": "43a19001da2426786eb5a059e08e948e05268b4de5d50bca6bd47ccf473e9e98",
   "materials/transition.mp4": "f24477f29bf23cfa34de24050e27e3c5c6736d958abeb994f328d31c3f852e1a",
+  "materials/教师带课示例_第7和8页.png": "20f9ae35243986212577e517b4e2662a55e53abdb209bca8fd515aab575663fc",
+  "materials/教师逐页带课指南.pdf": "e8e53c9b0a7a51467df7144de43f8bd6342c1d95034edfb1785a8f293c7721a6",
+  "materials/课堂投屏选页.jpg": "3136e336e1731ef199f48c81c146e27dbc4671ea7c832e57caef44bb473aa8c7",
   "skills/study-coach/LICENSE": "327facc37a63843ed3f13aa630e636f0b18c6e16fceeaa65d6461fd8ef0d98ce",
   "skills/study-coach/NOTICE": "458f9b9eb3ec97e5ed8814d002791eb884ea422b3dc75f160a97838a4905ebe0",
   "skills/study-coach/SKILL.md": "a245e23db68aa36a3e42d12150ea18411a283af7d4dd49422d5396ad89ea1484",
@@ -56,7 +62,7 @@
   "studio/slides/wing.jpg": "7552fe50e6fb67a4f3e02ff0cfe4005df683fd23f8dbc90ad175aedcc5b1c46e",
   "studio/student.html": "00614eacf851d9fb08f0478673e40e825450b24400ba17fd3d9125f3d0739b7a",
   "tools/selftest.cjs": "0c80579753402d9109f0cc8e70fa280fa9b128e5afd651d93c3b5fa697144d23",
-  "tools/setup.cjs": "1ab123d111c7d7c9c270a78ba0f15e558242fe9ff35a075c9a0be47316a359f8",
+  "tools/setup.cjs": "ccfe1bab307957b3eba38c4cb83f862e21c8834ed8755354eef53d2d307a03bb",
   "tools/student-mac.command": "e4979c1f45eb087b7cd6d0b58b7eb919f4a6ab2d0309c639bdde6ad97054a1e6",
   "tools/student-windows.cmd": "71df92ce0891e95c86030e63b7023330944ca76f92be4525a174e4ad47d95a95"
 }

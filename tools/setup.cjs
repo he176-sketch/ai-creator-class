@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process')
 const root=path.resolve(__dirname,'..'),src=path.join(root,'skills','study-coach')
 const join=path.join,hash=f=>{
- const data=/\.(jpg|mp4|png)$/i.test(f)?fs.readFileSync(f):fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n')
+ const data=/\.(jpg|mp4|png|pdf|pptx)$/i.test(f)?fs.readFileSync(f):fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n')
  return crypto.createHash('sha256').update(data).digest('hex')
 }
 const list=(base,dir='')=>fs.readdirSync(join(base,dir),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{
@@ -12,7 +12,7 @@ const list=(base,dir='')=>fs.readdirSync(join(base,dir),{withFileTypes:true}).so
  const n=join(dir,e.name);return e.isDirectory()?list(base,n):[n]
 })
 function check(){
- const must=['index.html','studio/class.html','studio/release.html','studio/gallery.html','studio/coach.html','studio/student.html','skills/study-coach/SKILL.md','skills/study-coach/LICENSE','skills/study-coach/NOTICE','skills/study-coach/references/example.json','skills/study-coach/scripts/check_sheet.py','materials/demo.mp4','materials/hero.jpg','materials/game.mp4','materials/transition.mp4','materials/brief.json','materials/six.json','materials/questions.json','materials/play.html','materials/easy.html']
+ const must=['index.html','studio/class.html','studio/release.html','studio/gallery.html','studio/coach.html','studio/student.html','skills/study-coach/SKILL.md','skills/study-coach/LICENSE','skills/study-coach/NOTICE','skills/study-coach/references/example.json','skills/study-coach/scripts/check_sheet.py','materials/demo.mp4','materials/hero.jpg','materials/game.mp4','materials/transition.mp4','materials/brief.json','materials/six.json','materials/questions.json','materials/play.html','materials/easy.html','materials/AI创作课_课前使用注意事项.pdf','materials/教师逐页带课指南.pdf','materials/AI创作课_课堂投屏与教师备注.pptx']
  for(const f of must){let p=join(root,f);if(!fs.existsSync(p)||!fs.statSync(p).size)throw Error('缺少 '+f+'，请先完整解压下载包。');if(f.endsWith('.json'))JSON.parse(fs.readFileSync(p,'utf8'))}
  if(fs.statSync(join(root,'materials','demo.mp4')).size<1000000)throw Error('请下载完整样片')
  const manifest=join(root,'tools','files.json')
@@ -20,7 +20,7 @@ function check(){
   const f=path.resolve(root,key)
   if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||hash(f)!==value)throw Error('文件与发布版本不符，请用重新解压的副本核对 '+key)
  }
- console.log('课件、样片、学习伙伴、发布台和技能文件检查通过。')
+ console.log('教师指南、课前清单、PowerPoint、交互投屏、样片、学习伙伴和发布台文件检查通过。')
 }
 function desktop(home){
  if(process.platform==='win32')try{
