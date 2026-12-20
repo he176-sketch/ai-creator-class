@@ -1,0 +1,76 @@
+'use strict'
+// No third-party dependencies or network. Never merges into a different skill.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process')
+const root=path.resolve(__dirname,'..'),src=path.join(root,'skills','study-coach')
+const join=path.join,hash=f=>{
+ const data=/\.(jpg|mp4|png)$/i.test(f)?fs.readFileSync(f):fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n')
+ return crypto.createHash('sha256').update(data).digest('hex')
+}
+const list=(base,dir='')=>fs.readdirSync(join(base,dir),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{
+ if(['.DS_Store','__pycache__','Thumbs.db'].includes(e.name)||e.name.endsWith('.pyc'))return []
+ if(e.isSymbolicLink())throw Error('请检查文件夹中的链接 '+e.name)
+ const n=join(dir,e.name);return e.isDirectory()?list(base,n):[n]
+})
+function check(){
+ const must=['index.html','studio/class.html','studio/release.html','studio/gallery.html','studio/coach.html','studio/student.html','skills/study-coach/SKILL.md','skills/study-coach/LICENSE','skills/study-coach/NOTICE','skills/study-coach/references/example.json','skills/study-coach/scripts/check_sheet.py','materials/demo.mp4','materials/hero.jpg','materials/game.mp4','materials/transition.mp4','materials/brief.json','materials/six.json','materials/questions.json','materials/play.html','materials/easy.html']
+ for(const f of must){let p=join(root,f);if(!fs.existsSync(p)||!fs.statSync(p).size)throw Error('缺少 '+f+'，请先完整解压下载包。');if(f.endsWith('.json'))JSON.parse(fs.readFileSync(p,'utf8'))}
+ if(fs.statSync(join(root,'materials','demo.mp4')).size<1000000)throw Error('请下载完整样片')
+ const manifest=join(root,'tools','files.json')
+ if(fs.existsSync(manifest))for(const [key,value] of Object.entries(JSON.parse(fs.readFileSync(manifest,'utf8')))){
+  const f=path.resolve(root,key)
+  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||hash(f)!==value)throw Error('文件与发布版本不符，请用重新解压的副本核对 '+key)
+ }
+ console.log('课件、样片、学习伙伴、发布台和技能文件检查通过。')
+}
+function desktop(home){
+ if(process.platform==='win32')try{
+  const str=cp.execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command','[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;[Environment]::GetFolderPath("Desktop")'],{encoding:'utf8',windowsHide:true}).trim()
+  if(str&&path.isAbsolute(str)&&fs.existsSync(str))return str
+ }catch{}
+ return join(home,'Desktop')
+}
+function copyUnique(files,dest){
+ for(let n=1;n<101;n++){
+  const here=n===1?dest:dest+'-'+n
+  if(fs.existsSync(here)){
+   if(fs.lstatSync(here).isSymbolicLink())continue
+   if(files.every(([a,b])=>fs.existsSync(join(here,b))&&fs.lstatSync(join(here,b)).isFile()&&hash(a)===hash(join(here,b)))&&fs.existsSync(join(here,'我的游戏'))&&fs.readdirSync(join(here,'我的游戏')).length===0&&fs.existsSync(join(here,'我的作品'))&&fs.readdirSync(join(here,'我的作品')).length===0)return here
+   continue
+  }
+  fs.mkdirSync(here,{recursive:true})
+  for(const name of ['我的游戏','我的作品'])fs.mkdirSync(join(here,name))
+  for(const [a,b] of files){const p=join(here,b);fs.mkdirSync(path.dirname(p),{recursive:true});fs.copyFileSync(a,p,fs.constants.COPYFILE_EXCL)}
+  return here
+ }
+ throw Error('桌面已有多个同名目录，请使用新目录。')
+}
+function install({home=os.homedir(),desk,mode='both'}={}){
+ const dirs=[]
+ if(mode!=='workbuddy')dirs.push(join(home,'.codex','skills','study-coach'))
+ if(mode!=='codex')dirs.push(join(home,'.workbuddy','skills','study-coach'))
+ const skillFiles=list(src)
+ for(const dest of dirs)if(fs.existsSync(dest)){
+  if(fs.lstatSync(dest).isSymbolicLink()||!fs.statSync(dest).isDirectory()||!skillFiles.every(f=>fs.existsSync(join(dest,f))&&fs.lstatSync(join(dest,f)).isFile()&&hash(join(dest,f))===hash(join(src,f))))throw Error('已存在不同版本，本次未覆盖。请在 Codex 中核对：'+dest)
+ }
+ for(const dest of dirs){
+  if(!fs.existsSync(dest)){
+   fs.mkdirSync(path.dirname(dest),{recursive:true})
+   const stage=fs.mkdtempSync(join(path.dirname(dest),'.stage-'))
+   for(const f of skillFiles){fs.mkdirSync(path.dirname(join(stage,f)),{recursive:true});fs.copyFileSync(join(src,f),join(stage,f))}
+   fs.renameSync(stage,dest)
+  }
+  console.log('已核对技能目录 '+dest)
+ }
+ const files=[['studio/student.html','双击开始.html'],['studio/coach.html','课堂工具/coach.html'],['studio/release.html','课堂工具/release.html'],['skills/study-coach/references/example.json','课堂工具/example.json']].map(([a,b])=>[join(root,a),b])
+ const out=copyUnique(files,join(desk||desktop(home),'AI创作课'))
+ console.log('请在 Codex 中打开空目录 '+join(out,'我的游戏'))
+ console.log('进入学习、发布环节再打开 '+join(out,'双击开始.html'))
+ console.log('重新打开宿主后，请在技能列表里核对 study-coach。文件就位不能证明软件已加载或账号已登录。')
+ return out
+}
+module.exports={check,install,list,hash}
+if(require.main===module)try{
+ const [cmd='check',mode='both']=process.argv.slice(2)
+ if(!['student','check'].includes(cmd)||!['workbuddy','codex','both'].includes(mode))throw Error('用法 node tools/setup.cjs check 或 node tools/setup.cjs student [both|codex|workbuddy]')
+ check();if(cmd==='student')install({mode})
+}catch(e){console.error('请检查。'+e.message);process.exitCode=1}

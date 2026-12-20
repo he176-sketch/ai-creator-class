@@ -1,0 +1,3 @@
+interface:
+  display_name: "学习伙伴"
+  short_description: "对照数学错题找出卡点，生成适合本人练习的可导入练习单"

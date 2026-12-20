@@ -1,0 +1,15 @@
+{
+  "version": 1, "demo": true, "grade": "初一", "topic": "去括号时的符号",
+  "unit": "七上 · 整式的加减 · 去括号",
+  "history": [
+    {"question": "化简 2a − (a − 7)", "work": "2a − a − 7"},
+    {"question": "化简 8b − (3b − 2)", "work": "8b − 3b − 2"}
+  ],
+  "cause": "两次都只给第一项换了符号。括号前是减号，第二项也要乘负一。",
+  "tip": "把括号外的负号写成 −1，分别指着两项，说出每项相乘后的符号。",
+  "tasks": [
+    {"question": "8b − (3b − 2) = 8b − 3b + □。方框填几？", "fields": [{"label":"方框里的数","answer":2}], "hint": "想一想，负一乘负二得几？", "solution":"−1 × (−2) = 2，去括号后是 8b − 3b + 2。"},
+    {"question": "化简 7c − (4c − 8)。写出结果中 c 的系数和常数项。", "fields": [{"label":"c 的系数","answer":3},{"label":"常数项","answer":8}], "hint":"先分别给括号里的两项换符号。", "solution":"7c − 4c + 8 = 3c + 8。"},
+    {"question": "化简 8a − (3a + 6)，填化简后的常数项。", "fields":[{"label":"常数项","answer":-6}], "hint":"这回括号里的常数是正六。", "solution":"8a − 3a − 6 = 5a − 6。"}
+  ]
+}

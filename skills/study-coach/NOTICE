@@ -1,0 +1,5 @@
+课堂版学习伙伴 / study-coach
+改编自 shellery1988 的 K12 Smart Teacher 1.2.0，版权及完整 MIT 条款保留于同目录 LICENSE。
+https://github.com/shellery1988/k12-smart-teacher/tree/fb01eecb0d64c566ff8606802c9e586420708a7f
+
+保留教学图、知识点、题库、出卷和 SQLite 学习记录脚本。课堂版将出卷插图改为仅读本地，使用独立的默认学习库目录，重写技能入口，加入历史错题比对、练习单导入格式与校验。随技能复制本文件和 LICENSE。宿主软件及其账户服务不随包分发。

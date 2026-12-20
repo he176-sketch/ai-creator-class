@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我的游戏，我的主角 · AI 创作课</title>
+<style>
+:root{--paper:#f7f3eb;--ink:#14252b;--red:#b93516;--leaf:#006259;--teal:#7beed6;--navy:#0c1931;--lime:#d1ff67;--gold:#ffcd72;--dark:#141721;--light:#f5f5ec}
+*{box-sizing:border-box}body{background:#0b1017;color:var(--ink);margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow:hidden}body,*{font-kerning:normal}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;font-weight:700}button:hover{text-decoration:underline;text-underline-offset:.26em}button:focus-visible{outline:4px solid #ee682f;outline-offset:6px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,b,strong{font-weight:900}h1,h2,h3{letter-spacing:-.035em;line-height:1.19;text-wrap:balance}h1{font-size:106px}h2{font-size:69px}h3{font-size:40px}p{font-size:35px;line-height:1.58}em{font-style:normal;color:var(--accent);font-weight:850}small,.sup{font-size:26px;line-height:1.46;font-weight:680}.cn{font-family:"Songti SC","STSong",serif;font-weight:700}
+#stage{width:1600px;height:900px;position:absolute;top:50%;left:50%;transform-origin:center;overflow:hidden;background:var(--paper)}
+#content,.slide{position:absolute;inset:0}#content{--accent:var(--red)}
+.slide{isolation:isolate;background:var(--base,var(--paper));color:var(--fg,var(--ink));--accent:var(--red)}.dark{--base:var(--dark);--fg:var(--light);--accent:var(--gold)}.blue{--base:var(--navy);--fg:#fff;--accent:#b3d8ff}.sea{--base:#083c3f;--fg:#fff;--accent:var(--teal)}.mist{--base:#eef5ef;--accent:var(--leaf)}.lilac{--base:#eef0ff;--accent:#3e50be;--fg:#192349}.heat{--base:#461e1a;--fg:#fff7e9;--accent:#ffbe75}
+.pos{position:absolute}.photo{display:block;object-fit:cover}.full{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2}
+.scrim{position:absolute;inset:0;z-index:-1}
+.tag{position:absolute;left:78px;top:59px;color:var(--accent);font-weight:850;font-size:25px;letter-spacing:.055em;display:flex;gap:17px;align-items:center}
+.tag:before{content:"";width:41px;height:6px;display:inline-block;background:currentColor}
+.top{position:absolute;left:78px;top:120px}
+.cta{font-size:27px;display:inline-flex;align-items:center;gap:24px;justify-content:space-between;padding:17px 27px;line-height:1.22;color:#fff;background:var(--accent);border-radius:8px;text-align:left}.dark .cta,.blue .cta,.sea .cta,.heat .cta{color:#11212b}.cta svg{width:25px;height:25px}.cta:hover{filter:brightness(1.08);text-decoration:none;transform:translateY(-2px)}.lineitem{display:flex;align-items:flex-start;gap:24px;text-align:left;border-top:2px solid color-mix(in srgb,currentColor 23%, transparent);padding:24px 0}.lineitem span{color:var(--accent);font:750 28px/1.5 Arial,sans-serif;min-width:40px}.lineitem b{font-size:33px;line-height:1.35}.lineitem p{font-size:29px;line-height:1.45;margin-top:6px}.muted{opacity:.75}
+.row{display:flex;gap:24px}figure img{display:block;object-fit:cover;width:100%;border-radius:5px}figcaption{padding-top:16px;font-size:30px;font-weight:760;line-height:1.3}.mark{display:inline-block;background:var(--accent);color:#fff5e6;padding:3px 12px;border-radius:5px}
+#footer{position:absolute;bottom:0;height:76px;left:0;right:0;display:flex;justify-content:space-between;color:#28353a;align-items:center;padding:0 72px 0 78px;background:#fffdfaee;border-top:1px solid #0a152112;font-size:23px;z-index:4;backdrop-filter:blur(16px)}
+#footer.night{color:#f4f7ff;background:#09101bea;border-color:#dbe8fe22}
+#footer button,#footer .group{display:flex;gap:11px;align-items:center;white-space:nowrap;height:100%}
+#footer .group{gap:27px}#footer .lesson{opacity:.72;font-weight:600;letter-spacing:.03em}#footer .bar{height:26px;width:1px;background:currentColor;opacity:.28}
+svg{width:27px;height:27px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
+#footer #counter{font:700 23px/1.15 Arial;min-width:84px;text-align:center;letter-spacing:.06em}
+#footer .arrow{padding:0 10px}#footer button:disabled{opacity:.23;cursor:default}
+#footer button:focus-visible{outline-offset:-4px}#progress{position:absolute;bottom:0;left:0;height:5px;background:#fa6841}
+#menu{position:absolute;inset:0;z-index:9;background:#faf8f3;overflow:hidden;padding:61px 76px}#menu[hidden],dialog:not([open]){display:none}#menu h2{font-size:51px;display:flex;align-items:center;justify-content:space-between}#menu h2 button{font-size:26px;display:flex;align-items:center;gap:15px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 42px;margin-top:48px;grid-auto-flow:column;grid-template-rows:repeat(8,72px)}
+.list button{display:flex;align-items:center;text-align:left;gap:19px;font-size:26px;border-top:1px solid #0002}
+.list button b{color:#af3411;font:700 22px/1 Arial}.list button.here{color:#b93516;text-decoration:underline;text-underline-offset:.2em}
+#menu>p{position:absolute;left:76px;bottom:48px;font-size:26px;color:#4d6165}
+dialog{background:#07111b;color:white;width:100vw;height:100vh;max-width:100vw;max-height:100vh;padding:0;border:0;margin:0}
+dialog[open]{display:flex;flex-direction:column;align-items:stretch}
+dialog .return{display:flex;align-items:center;justify-content:space-between;padding:7px 3vw;min-height:44px;font-size:clamp(16px,1.32vw,27px)}.return button{display:flex;align-items:center;gap:10px}.return small{font-size:.88em;font-weight:500}
+dialog iframe,dialog video{height:0;width:100%;flex:1;border:0;display:block;background:black;object-fit:contain}dialog img{object-fit:contain;height:0;width:100%;flex:1}dialog::backdrop{background:#04070b}
+.zoomable{cursor:zoom-in}.score{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:750;font-variant-numeric:tabular-nums}.eq{font:600 53px/1.5 Georgia,"Times New Roman",serif;white-space:nowrap;letter-spacing:.01em}.hide{visibility:hidden}.hintbox{display:flex;align-items:center;gap:24px}.hidden{display:none!important}.quote{font-size:42px;line-height:1.65;font-weight:650}
+@media(prefers-reduced-motion:no-preference){.slide{animation:enter .28s ease-out}@keyframes enter{from{opacity:.85;transform:translateX(7px)}}}
+</style></head><body><main id="stage" aria-label="课堂投屏"><div id="content" aria-live="polite"></div><footer id="footer"><div class="group"><button id="directory">目录</button><i class="bar"></i><span class="lesson" id="lesson"></span></div><div class="group"><button id="full">全屏</button><i class="bar"></i><button id="prev" class="arrow" aria-label="上一页"></button><span id="counter"></span><button id="next" class="arrow" aria-label="下一页"></button></div><i id="progress"></i></footer><aside id="menu" hidden><h2>今天的创作路线<button onclick="menu(false)">回到课堂　×</button></h2><div class="list"></div><p>← → 翻页　　 M 目录　　 F 全屏　　 点击场景截图看细节</p></aside></main><dialog id="popup"><div class="return"><button id="back">返回课堂</button><small id="popname"></small></div></dialog>
+<script>
+const $=id=>document.getElementById(id),svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',icons={next:svg('M4 12H20M12 4L20 12L12 20'),prev:svg('M20 12H4M12 4L4 12L12 20'),menu:svg('M3 5H21M3 12H21M3 19H21'),full:svg('M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15'),play:svg('M6 3L21 12L6 21Z')};
+const z=i=>String(i).padStart(2,'0');
+const media=(id,t='',s='')=>'<img src="slides/'+id+'.jpg" alt="'+t+'" class="photo" style="'+s+'">';
+const bg=(id,shade='')=>'<img class="full" src="slides/'+id+'.jpg" alt="">'+(shade?'<div class="scrim" style="background:'+shade+'"></div>':'')
+const box=(x,y,w,t,s='')=>'<div class="pos" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;'+s+'">'+t+'</div>';
+const row=(n,b,p='')=>'<div class="lineitem"><span>'+z(n)+'</span><div><b>'+b+'</b>'+(p?'<p>'+p+'</p>':'')+'</div></div>';
+const title=t=>'<h2 class="top">'+t+'</h2>',tag=t=>'<div class="tag">'+t+'</div>'
+const big=(id,x,y,w,t)=>box(x,y,w,'<button class="zoomable" onclick="pop(\''+id+'\',\''+t+'\')" title="放大查看'+t+'">'+media(id,t,'width:100%;border-radius:6px')+'</button>');
+const fig=(id,t,w,h)=>'<figure style="width:'+w+'px"><button style="display:block;width:100%" class="zoomable" onclick="pop(\''+id+'\',\''+t+'\')" title="放大查看">'+media(id,t,'height:'+h+'px')+'</button><figcaption>'+t+'</figcaption></figure>';
+const btn=(t,doit,icon='next')=>'<button class="cta" onclick="'+doit+'">'+t+icons[icon]+'</button>';
+const gallery=(games=false)=>btn(games?'看看大家熟悉的游戏':'打开十种画风图鉴',"pop('"+(games?'games':'art')+"')");
+const demo=()=>btn('看小澈的作品发布片',"pop('demo')",'play');
+const slides=[];
+function add(name,chapter,cls,body){slides.push({name,chapter,cls,body})}
+const game='我的游戏',design='主角与规则',build='开工与试玩',coach='我的学习伙伴',pitch='我的作品发布会';
+add('今天，我是游戏制作人','开场','',
+ bg('pencil')+tag('AI 创作课　 /　13:30 — 17:30')+
+ box(70,196,860,'<h1 style="font-size:108px;line-height:1.17">今天，我是<br><em>游戏制作人</em>。</h1>')+
+ box(78,524,710,'<p>做一款自己想玩的游戏。<br>让主角当学习伙伴，再把作品介绍给大家。</p>','font-weight:680')+
+ box(78,705,545,demo()));
+add('最想再玩一次的是哪一刻？',game,'dark',
+ tag('聊聊你玩过的游戏')+title('哪一刻，让你想再来一局？')+
+ box(78,254,1444,fig('10','最后一个弯，反超第一名',465,312)+fig('02','只剩一点血，还能守住塔',465,312)+fig('04','背着战利品，惊险撤离',465,312),'display:flex;justify-content:space-between')+
+ box(78,695,1444,'<p>说说游戏名，也说说刚才那一秒你做了什么。</p>'+gallery(true),'display:flex;justify-content:space-between;align-items:center'));
+add('选一种玩法，再加一招',game,'blue',
+ bg('car','linear-gradient(90deg,#091421f7 0%,#091421ee 29%,#09142100 71%),linear-gradient(0deg,#040d18ef,transparent 30%)')+tag('如果赛车也能开炮')+
+ box(78,165,824,'<h2 style="font-size:84px">给你一辆赛车，<br>你会加什么？</h2>')+
+ box(78,463,720,'<p class="quote">“我想开坦克去赛车。<br>　能开炮，但会被后坐力推慢。”</p>')+
+ box(78,707,1420,'<p>最后一圈，你会在哪一段开炮？ <em>还有别的用法吗？</em></p>'));
+add('决定你的世界',design,'mist',tag('13:45　 /　世界观')+title('如果比赛换个地方，规则会怎样？')+
+ box(78,251,1444,fig('03','霓虹航道',465,323)+fig('08','云海仙山',465,323)+fig('05','悬空群岛',465,323),'display:flex;justify-content:space-between')+
+ box(78,695,1450,'<p>比如，<em>悬空岛之间没有路</em>。选手得靠什么到达下一座岛？</p>'));
+add('从画面里选出喜欢的风格',design,'',tag('美术选择　 /　开局场景截图')+title('哪种画风最像你的世界？')+
+ box(78,244,1444,fig('01','美漫风　·　粗黑边、爆炸形的撞击光',707,398)+fig('09','二次元卡通渲染　·　细线、分明的亮面和阴影',707,398),'display:flex;justify-content:space-between')+
+ box(78,736,1444,'<p>选一张，说说你想用的颜色、轮廓或出招效果。</p>'+gallery(),'display:flex;justify-content:space-between;align-items:center'));
+add('设计一眼就能认出的主角',design,'blue',
+ bg('halo','linear-gradient(90deg,transparent 25%,#061a3f15 46%,#061a3fe5 66%,#061a3f 100%)')+
+ box(895,105,670,'<small style="color:var(--accent)">角色设计　 /　示例・弦月</small><h2 style="margin-top:32px">只看背影，<br>也能认出它吗？</h2>')+
+ box(900,393,600,row(1,'它叫什么，住在哪里？')+row(2,'哪里最特别？','头顶的蓝色光环，还是肩上的飞翼？')+row(3,'这个特征有什么用？','光环飞出去，能带回什么？')));
+add('主角的初稿和定稿',design,'',
+ '<div style="background:#fbf5ed;position:absolute;inset:0;z-index:-2"><img src="slides/actor0.jpg" alt="" style="position:absolute;left:254px;top:-31px;width:1600px;height:900px"></div><div class="scrim" style="background:linear-gradient(90deg,#fbf5ed 25%,#fbf5ed00 55%)"></div>'+
+ tag('角色参考图　 /　示例・零翼')+
+ box(78,138,725,'<h2>你来当美术指导</h2>')+
+ box(78,269,630,'<p>在同一个 Codex 对话里说出你的设计。</p><p style="font-weight:800;font-size:37px;margin:20px 0 27px">“先画一张主角参考图。它叫零翼，有金色面罩、红色飞翼，胸口有一盏圆灯。让我先看看全身。”</p><p>看完初稿，说出最想保留的地方，<br>再说哪一处想换个样子。</p>')+
+ box(78,706,750,'<p><em>初稿之后最多调整两轮，你选定稿。</em></p>'));
+add('推塔时，全队怎么过桥？',design,'lilac',tag('原创玩法示例　 /　英雄推塔')+title('小兵一过桥就被拦住，怎么办？')+
+ big('02',78,256,899,'渡口争夺')+box(1023,255,508,'<h3><em>“我想做推塔游戏。”</em></h3><p style="margin-top:30px">塔在守着什么？你想发明一个怎样的英雄带队过桥？</p><p style="margin-top:34px;font-weight:800">“我的剑客能掀起一阵风，把小兵送到对岸，可他自己会留在原地。”</p><p style="margin-top:34px"><em>对手怎样阻止他？</em></p>'));
+add('搜到的电池，还能怎么用？',design,'dark',tag('原创玩法示例　 /　搜打撤')+title('出口被守住了，背包里只剩一块电池。')+
+ box(78,248,500,'<h3><em>“我要带着物资撤离。”</em></h3><p style="margin-top:30px">你搜到了什么？哪件东西能和主角的本领搭配起来？</p><p style="margin-top:34px;font-weight:800">“回声的头盔能在远处播放假脚步。电池只够用两次，我得留一次给守出口的首领。”</p><p style="margin-top:34px"><em>你会把脚步声放在哪儿？</em></p>')+
+ big('04',634,254,888,'港口撤离'));
+add('把点子讲给 Codex',build,'',tag('14:15　 /　回到自己的游戏对话')+title('同一个对话里，把游戏讲出来。')+
+ box(78,270,495,row(1,'先讲你想玩的那一局','在哪儿？你控制谁？能干什么？')+row(2,'把独创的规则讲透','什么时候用大招？用了会怎样？')+row(3,'让 AI 复述，你来拍板','确认主角定稿、操作和赢法，再说“开始做吧”。'))+
+ box(685,240,835,'<small style="color:#a2efd4">以刚才的港口为例</small><p class="quote" style="margin-top:24px;font-size:35px">“我想做一款俯视角的像素搜打撤游戏，叫《夜港回声》。按我的定稿来做橙色头盔的回声。<br><br>我要搜电池，播放假脚步引开守卫，带着物资赶在限时内进入绿框。电量只够用两次。<br><br>先说说你准备怎么做，等我确认。”</p>','padding:40px 49px;color:#fff;background:#153e40;border-radius:6px'));
+add('等待时出一道挑战',build,'blue',
+ bg('07','linear-gradient(90deg,#090a18f7 0%,#090a18b8 34%,transparent 64%), linear-gradient(0deg,#070817ec,transparent 43%)')+tag('游戏生成中　 /　给同桌出道挑战')+
+ box(78,168,870,'<h2 style="font-size:76px">别人第一次玩，<br>最可能输在哪儿？</h2>')+
+ box(78,471,660,'<p>给你的挑战起个名字。<br>说一句提示，别把诀窍全告诉对方。</p>')+
+ box(78,698,1200,'<p>比如　<em>“留意脚下的红圈。你猜它只会伤到谁？”</em></p>'));
+add('先玩一次，再说发生了什么',build,'mist',tag('试玩　 /　亲手检验你的游戏')+title('按下去，和你想的一样吗？')+
+ big('06',78,239,817,'派对竞速')+
+ box(954,207,565,row(1,'先试你的独门招式','说说你按了什么，期待发生什么。')+row(2,'请同桌挑战一局','他能看懂目标吗？卡在了哪里？')+row(3,'把差别说给 Codex 听','只挑最影响这局游戏的一处，再试一次。'))+
+ box(78,733,1460,'<p><em>“我按了跳跃，角色刚起跳就落下了。我要能越过旋转杆，但不能飞过整条跑道。”</em></p>'));
+add('休息十分钟','休息','',
+ bg('crane')+tag('15:20　 /　中场休息')+box(78,196,925,'<h1>十分钟后，<br>再见你的主角。</h1>')+box(78,579,826,'<p>保存游戏和主角定稿。<br>起身走走，喝点水。<em>15:30 继续。</em></p>'));
+add('从游戏走向海报',build,'',
+ tag('15:30　 /　同一个主角，两种画面')+title('你的主角，准备好登上大银幕了吗？')+
+ box(78,240,1444,fig('action','游戏实机　·　零翼飞过战场',707,398)+fig('wing','精绘定稿　·　零翼的电影镜头',707,398),'display:flex;justify-content:space-between')+
+ box(78,728,1460,'<p>核对你的参考图和实机。<em>哪三个特征一定要保留？</em> 让 AI 把材质、光线和动作画得更精彩。</p>'));
+add('你的主角走进作业本',coach,'',
+ bg('return','linear-gradient(90deg,#fff5e9f5 0%,#fff5e9bd 28%,transparent 65%)')+
+ tag('15:45　 /　我的学习伙伴')+
+ box(78,189,896,'<h2 style="font-size:83px">“等等，这是<br>　谁的作业本？”</h2>')+
+ box(82,491,740,'<p>小澈给游戏里的机甲安排了新任务。<br>它现在叫<em>零翼错题教练</em>。</p><p style="margin-top:48px;font-weight:800">你的主角，准备怎么帮你学习？</p>'));
+add('从两道旧题找出同一步',coach,'mist',tag('小澈的虚构错题　 /　七年级数学 · 去括号')+
+ title('两次写错的地方，有什么共同点？')+
+ box(78,244,1440,['<small>其中一道题</small><div class="eq">2 − 3(x − 2) = −4</div><small>写下的第一步</small><div class="eq">2 − 3x <span class="wrong">− 6</span> = −4</div>','<small>另一道题</small><div class="eq">4 − 2(x − 5) = 0</div><small>写下的第一步</small><div class="eq">4 − 2x <span class="wrong">− 10</span> = 0</div>'].map(s=>'<div style="width:706px;padding:41px 50px;background:#fff;line-height:2.2;border-top:6px solid var(--leaf)">'+s+'</div>').join(''),'display:flex;gap:28px')+
+ box(78,660,1450,'<div class="hintbox"><button class="cta" onclick="reveal(1,this)">看看零翼的追问　→</button><p id="proof1" class="hide" style="font-size:34px"><em>−3 乘 −2，得正六还是负六？</em><br>再看另一道题，第二项应该是什么符号？</p></div>'));
+add('换一道题，自己试一次',coach,'sea',
+ tag('独立试一题　 /　七年级数学示范')+
+ box(78,153,738,'<h2 style="font-size:75px">这一次，<br>请你先写第一步。</h2><p style="margin-top:47px">去掉括号，再算出未知数。<br>说说你怎么确定第二项的符号。</p>')+
+ box(801,166,733,'<div class="eq" style="font-size:63px">9 − 2(x − 3) = x</div><div id="proof2" class="hide"><div class="eq" style="margin-top:28px">9 − 2x <em>+ 6</em> = x<br>15 = 3x<br><em>x = 5</em></div><p style="margin-top:22px;font-size:31px">两个负数相乘，得到正数。</p></div>','padding:51px;background:#052f32;border-radius:6px')+
+ box(78,689,690,btn('做完再看解法','reveal(2,this)')));
+add('让你的伙伴带你练一轮',coach,'',
+ tag('轮到你了　 /　用你的主角和创作昵称')+title('给学习伙伴起好名字，来试一轮。')+
+ box(78,251,704,row(1,'选题','打开学习伙伴，选自己的年级和已学的考点。')+row(2,'比较两次解题过程','哪里总是出错？让伙伴先给一句提示。')+row(3,'试一道新题','先独立作答，再看解析和练习记录。')+row(4,'留一次复测','隔天换一道新题，看看自己还能不能做对。'))+
+ box(850,246,671,media('fr807','零翼走进作业本','width:100%;border-radius:5px')+'<p style="font-size:33px;margin-top:23px"><em>请用自己的话说一句。</em><br>“刚才我卡在哪里？哪一步我能自己做了？”</p>'));
+add('给自己的作品做发布片',pitch,'dark',
+ bg('wing','linear-gradient(90deg,#132134ff 0%,#101e31fa 23%,#101e31cd 38%,#101e3100 69%)')+
+ tag('16:25　 /　我的 AI 产品发布片')+
+ box(78,150,829,'<h2 style="font-size:80px;line-height:1.23">只看一遍，<br>你会记住什么？</h2>')+
+ box(83,427,774,'<p style="font-size:40px">谁做了<em>什么游戏</em>？<br>主角叫什么？<br>它怎么变成了<em>学习伙伴</em>？</p>')+
+ box(78,693,800,demo()));
+add('选出三段最能说明作品的画面',pitch,'',tag('画面选择　 /　把实机和角色故事接起来')+title('这三个画面，各讲一件事。')+
+ box(78,240,1444,fig('action','游戏实机',465,260)+fig('wing','角色登场',465,260)+fig('fr807','来到作业本上',465,260),'display:flex;justify-content:space-between')+
+ box(78,594,1444,['选出最能看懂玩法的一段。<br>演示你设计的规则。','从精绘定稿出发，为你的主角<br>选一个标志性动作。','接上真实的学习伙伴界面。<br>展示两道旧题和一次新练习。'].map(t=>'<p style="width:465px;font-size:30px">'+t+'</p>').join(''),'display:flex;justify-content:space-between')+
+ box(78,734,1444,'<p><em>用你自己的话讲这一局。</em> AI 整理好介绍后，听听有没有漏掉你最得意的设计。</p>'));
+add('先说给同桌听',pitch,'lilac',tag('发布前　 /　试讲三十秒')+title('把作品名遮住，同桌还能说出来吗？')+
+ box(78,254,906,'<small style="color:var(--accent)">小澈的试讲　 /　虚构作品示例</small><p style="font-size:35px;font-weight:700;line-height:1.67;margin-top:18px">“我是<em>小澈</em>。我用 AI 做了机甲撤离游戏<em>《余焰归航》</em>。我设计的机甲叫<em>零翼</em>，有一对红色飞翼。<br><br>我设计了两种难度。挑战模式要拿两枚数据芯，在绿圈里守住一秒才能撤离。<br><br>我还做了<em>零翼错题教练</em>。它能对照两次旧题，找到写错符号的那一步，换一道题让我自己试。”</p>')+
+ box(1040,238,487,row(1,'谁做了什么游戏？','说出创作昵称和游戏名。')+row(2,'怎么玩？独创在哪儿？','说出操作、目标和一条规则。')+row(3,'主角变成了谁？','说出主角名、伙伴名和它帮上忙的那一步。')));
+add('轮到你上台了',pitch,'',
+ bg('crane','linear-gradient(90deg,#faf4ee 0%,#faf4eedd 45%,transparent 76%)')+tag('17:05　 /　个人作品发布会')+
+ box(78,143,1250,'<h1 style="font-size:93px">大家好，我是……</h1>')+
+ box(79,321,915,row(1,'报出创作昵称、游戏名和原创主角名。')+row(2,'放发布片，或亲手演示最精彩的一局。','玩家做什么？怎样才算成功？哪条规则是你想的？')+row(3,'介绍同一个主角的第二个身份。','学习伙伴叫什么？它发现了什么错因，接着怎么练？'))+
+ box(78,726,1390,'<p><em>最后说一句，今天最让你意外的瞬间是什么？</em></p>'));
+let index=0;
+const popup=$('popup');
+function fit(){ $('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')' }
+function go(i){if(!Number.isInteger(i)||i<0||i>=slides.length)return;menu(false);index=i;const s=slides[i];$('content').innerHTML='<section class="slide '+s.cls+'">'+s.body+'</section>';
+ $('footer').className=/dark|blue|sea|heat/.test(s.cls)?'night':'';
+ $('counter').textContent=z(i+1)+' / '+z(slides.length);$('lesson').textContent=s.chapter;$('progress').style.width=(i+1)*100/slides.length+'%';
+ $('prev').disabled=!i;$('next').disabled=i===slides.length-1;
+ document.title=s.name+' · AI 创作课';try{history.replaceState(null,'','#'+(i+1))}catch{} }
+function menu(show=true){$('menu').hidden=!show;if(!show)return;
+ $('menu').querySelector('.list').innerHTML=slides.map((s,i)=>'<button onclick="go('+i+')" class="'+(index===i?'here':'')+'"><b>'+z(i+1)+'</b>'+s.name+'</button>').join('')}
+function reveal(n,b){const on=$('proof'+n).classList.toggle('hide');if(n===1)document.querySelectorAll('.wrong').forEach(el=>{el.style.color=on?'':'var(--red)';el.style.textDecoration=on?'':'underline';el.style.textUnderlineOffset='.17em'});b.textContent=on?(n===1?'看看零翼的追问　→':'做完再看解法　→'):'再想一次　↺'}
+function pop(type,t){
+ const isDemo=type==='demo',isGallery=type==='games'||type==='art',el=document.createElement(isDemo?'video':isGallery?'iframe':'img');
+ $('popname').textContent=isDemo?'小澈的作品发布片　·　虚构示例':isGallery?'游戏画风图鉴':t;
+ if(isDemo){el.src='../materials/demo.mp4';el.controls=true;el.playsInline=true;el.onerror=()=>{$('popname').textContent='请将样片和课堂文件一起解压后再播放。'}}
+ else if(isGallery){el.src='gallery.html'+(type==='games'?'#games':'');el.title='游戏画风图鉴';el.allowFullscreen=true}
+ else{el.src='slides/'+type+'.jpg';el.alt=t}
+ popup.append(el);popup.showModal();
+ if(isDemo){el.play().catch(()=>{});el.focus()}else el.focus()
+}
+popup.addEventListener('close',()=>{const el=popup.querySelector('video,iframe,img');if(el){el.pause?.();el.remove()}})
+async function full(){try{const root=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)}catch{$('full').textContent='F11 或 ⌃⌘F'}}
+$('directory').innerHTML=icons.menu+'目录';$('directory').onclick=()=>menu();$('back').innerHTML=icons.prev+'回到课堂';$('back').onclick=()=>popup.close();
+$('prev').innerHTML=icons.prev;$('next').innerHTML=icons.next;$('full').innerHTML=icons.full+'全屏';$('full').onclick=full;
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+addEventListener('resize',fit);addEventListener('hashchange',()=>go(Number(location.hash.slice(1))-1));
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||popup.open)return;
+ if(e.key.toLowerCase()==='f'){full();return}
+ if(e.key.toLowerCase()==='m'){menu($('menu').hidden);return}
+ if(!$('menu').hidden){if(e.key==='Escape')menu(false);return}
+ let dest=({ArrowRight:index+1,ArrowDown:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,ArrowUp:index-1,PageUp:index-1,Home:0,End:slides.length-1})[e.key];if(dest!==undefined){e.preventDefault();go(dest)}});
+fit();go(Math.max(0,Math.min(slides.length-1,parseInt(location.hash.slice(1),10)-1||0)));
+</script></body></html>

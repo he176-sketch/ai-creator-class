@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.py[cod]
+*.sqlite*
+.env*
+*.log
+*.zip
+*作答*.json
+**/练习单*.json
+**/release.json
+个人作品/
