@@ -2,7 +2,7 @@
 // Tests use a temporary home and desktop. No host accounts, network or student work.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const assert=require('node:assert/strict'),vm=require('node:vm')
-const {check,install,list,listCoach,hash}=require('./setup.cjs')
+const {check,install,list,listCoach,hash,syncAgentsFile}=require('./setup.cjs')
 const {exportStudent}=require('./export-student.cjs')
 const source=(...names)=>path.join(__dirname,'..',...names)
 check()
@@ -49,7 +49,16 @@ try{
    assert.equal(fs.existsSync(dst),mode==='both'||mode===app)
    if(fs.existsSync(dst))for(const f of list(source('skills','study-coach')))
     assert.equal(hash(path.join(dst,f)),hash(source('skills','study-coach',f)))
+   const ag=path.join(home,'.'+app,'AGENTS.md')
+   assert.equal(fs.existsSync(ag),mode==='both'||mode===app)
+   if(fs.existsSync(ag)){
+    const txt=fs.readFileSync(ag,'utf8')
+    assert.ok(txt.includes('<!-- ai-creator-class:start -->'))
+    assert.ok(txt.includes('严禁先扫描目录'))
+   }
   }
+  assert.ok(fs.existsSync(path.join(entry,'AGENTS.md')))
+  assert.equal(hash(path.join(entry,'AGENTS.md')),hash(source('tools','student-agents.md')))
   // 检查新版纯数学学习伙伴 GUI 部署
   for(const rel of listCoach()){
    const dst=path.join(entry,'我的学习伙伴',rel)
@@ -67,6 +76,18 @@ try{
   assert.throws(run,/未覆盖/)
   assert.equal(fs.readFileSync(existing,'utf8'),'本机已有技能')
  }
+
+ // 检查 AGENTS.md 保留用户原有内容与幂等更新
+ const customHome=path.join(temp,'agents-merge'),customAgents=path.join(customHome,'.codex','AGENTS.md')
+ fs.mkdirSync(path.dirname(customAgents),{recursive:true})
+ fs.writeFileSync(customAgents,'# 用户原有规则\n保持中文回答。\n','utf8')
+ const block=fs.readFileSync(source('tools','student-agents.md'),'utf8')
+ assert.equal(syncAgentsFile(customAgents,block),'updated')
+ assert.equal(syncAgentsFile(customAgents,block),'unchanged')
+ const merged=fs.readFileSync(customAgents,'utf8')
+ assert.ok(merged.startsWith('# 用户原有规则\n保持中文回答。\n'))
+ assert.equal(merged.split('<!-- ai-creator-class:start -->').length-1,1)
+ assert.equal(merged.split('<!-- ai-creator-class:end -->').length-1,1)
 
  // 检查一键脱敏导出脚本的隐私防泄露断言
  const mockHome=path.join(temp,'export-home'),mockDesk=path.join(mockHome,'desk')

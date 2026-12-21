@@ -38,7 +38,7 @@
 ## 给接手的 Codex
 
 1. **教师机**：在项目根目录执行 `node tools/setup.cjs check`，用系统浏览器打开 `index.html`。需要提前试体验新版学习伙伴时，双击 `coach-app/启动学习伙伴-Mac.command`（或 Windows `.cmd`）。可选运行 `node tools/selftest.cjs` 与 `node coach-app/test.cjs` 做全量自检。
-2. **学生机**：在项目根目录执行 `node tools/setup.cjs student`。脚本会将纯数学版 `skills/study-coach` 复制到 `.codex/skills` 和/或 `.workbuddy/skills`（末尾可加 `codex` 或 `workbuddy`），并把完整 `coach-app/`（排除 `data/` 隐私数据）部署到桌面 `AI创作课/我的学习伙伴/`，同时新建空的 `我的游戏/` 和 `我的作品/`，不覆盖已有作品或不同版本技能。
+2. **学生机**：在项目根目录执行 `node tools/setup.cjs student`。脚本会将纯数学版 `skills/study-coach` 复制到 `.codex/skills` 和/或 `.workbuddy/skills`（末尾可加 `codex` 或 `workbuddy`），把 `tools/student-agents.md` 同步进 `~/.codex/AGENTS.md`（及/或 `~/.workbuddy/AGENTS.md`）与桌面 `AI创作课/AGENTS.md`（防止 Codex 做游戏开场扫描目录或暴露课程文件，仅在 `AI创作课 / 我的游戏 / 我的学习伙伴` 内生效），并把完整 `coach-app/`（排除 `data/` 隐私数据）部署到桌面 `AI创作课/我的学习伙伴/`，同时新建空的 `我的游戏/` 和 `我的作品/`，不覆盖已有作品或不同版本技能。**部署完彻底重启一次 Codex**，上半场做游戏时务必指向**空的 `桌面/AI创作课/我的游戏/`**。
 3. **找不到 Node 时**：启动脚本会自动探测 Codex 自带 Node 运行环境；也可用 `tools/student-mac.command` 或 `tools/student-windows.cmd`，或按下方对应表手工复制。
 4. **验收清单**：
    - 双击启动 `我的学习伙伴`，右上角显示绿色 **「Codex 订阅直连」**（Mac 如遇 Gatekeeper 拦截，右键 → 打开）。若暂无 Codex 订阅，也可在 `我的学习伙伴/data/api.local.json` 配置兼容 OpenAI Vision + JSON Schema 的 API Key，或体验内置示范题。
@@ -56,6 +56,7 @@
 | 无 Node 时从这里复制 | 复制到 |
 | --- | --- |
 | `skills/study-coach/` 整个目录 | 用户主目录 `.codex/skills/study-coach/` 和/或 `.workbuddy/skills/study-coach/` |
+| `tools/student-agents.md` | 用户主目录 `.codex/AGENTS.md`（和/或 `.workbuddy/AGENTS.md`）以及桌面 `AI创作课/AGENTS.md` |
 | `coach-app/`（排除 `data/` 内隐私文件，保留 `data/.gitignore`） | 桌面 `AI创作课/我的学习伙伴/` |
 | `studio/student.html` | 桌面 `AI创作课/双击开始.html` |
 | `studio/coach.html`、`studio/release.html`、`skills/study-coach/references/example.json` | 同一桌面目录 `课堂工具/`（备用） |

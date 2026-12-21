@@ -28,6 +28,7 @@ function check(){
   'coach-app/core/schemas/diagnose.schema.json','coach-app/core/schemas/practice.schema.json','coach-app/core/schemas/grade.schema.json',
   'coach-app/theme/persona.json','coach-app/theme/theme.css','coach-app/theme/hero.jpg','coach-app/theme/defaults/persona.json','coach-app/theme/defaults/theme.css','coach-app/theme/defaults/hero.jpg',
   'coach-app/启动学习伙伴-Mac.command','coach-app/启动学习伙伴-Windows.cmd','coach-app/INSTALL.md','coach-app/data/.gitignore',
+  'tools/student-agents.md',
   'materials/demo.mp4','materials/hero.jpg','materials/game.mp4','materials/transition.mp4','materials/brief.json','materials/six.json','materials/questions.json','materials/play.html','materials/easy.html','materials/AI创作课_课前使用注意事项.pdf','materials/教师逐页带课指南.pdf','materials/AI创作课_课堂投屏与教师备注.pptx'
  ]
  for(const f of must){let p=join(root,f);if(!fs.existsSync(p)||!fs.statSync(p).size)throw Error('缺少 '+f+'，请先完整解压下载包。');if(f.endsWith('.json'))JSON.parse(fs.readFileSync(p,'utf8'))}
@@ -66,6 +67,28 @@ function copyUnique(files,dest){
  }
  throw Error('桌面已有多个同名目录，请使用新目录。')
 }
+const AGENTS_START='<!-- ai-creator-class:start -->',AGENTS_END='<!-- ai-creator-class:end -->'
+function syncAgentsFile(filePath,blockText){
+ if(fs.existsSync(filePath)&&fs.lstatSync(filePath).isSymbolicLink())throw Error('请检查规则文件链接 '+filePath)
+ const block=String(blockText||'').trim()
+ if(!block.includes(AGENTS_START)||!block.includes(AGENTS_END))throw Error('学生机规则模板缺少标记')
+ fs.mkdirSync(path.dirname(filePath),{recursive:true})
+ if(!fs.existsSync(filePath)){
+  fs.writeFileSync(filePath,block+'\n','utf8')
+  return 'created'
+ }
+ const oldText=fs.readFileSync(filePath,'utf8')
+ const startIdx=oldText.indexOf(AGENTS_START),endIdx=oldText.indexOf(AGENTS_END)
+ let nextText
+ if(startIdx!==-1&&endIdx!==-1&&startIdx<endIdx){
+  nextText=oldText.slice(0,startIdx)+block+oldText.slice(endIdx+AGENTS_END.length)
+ }else{
+  nextText=(oldText.trimEnd()?oldText.trimEnd()+'\n\n':'')+block+'\n'
+ }
+ if(nextText===oldText)return 'unchanged'
+ fs.writeFileSync(filePath,nextText,'utf8')
+ return 'updated'
+}
 function install({home=os.homedir(),desk,mode='both'}={}){
  const dirs=[]
  if(mode!=='workbuddy')dirs.push(join(home,'.codex','skills','study-coach'))
@@ -83,7 +106,19 @@ function install({home=os.homedir(),desk,mode='both'}={}){
   }
   console.log('已核对技能目录 '+dest)
  }
+ const agentsBlock=fs.readFileSync(join(root,'tools','student-agents.md'),'utf8')
+ if(mode!=='workbuddy'){
+  const p=join(home,'.codex','AGENTS.md')
+  syncAgentsFile(p,agentsBlock)
+  console.log('已同步创作规则 '+p)
+ }
+ if(mode!=='codex'){
+  const p=join(home,'.workbuddy','AGENTS.md')
+  syncAgentsFile(p,agentsBlock)
+  console.log('已同步创作规则 '+p)
+ }
  const legacyFiles=[
+  ['tools/student-agents.md','AGENTS.md'],
   ['studio/student.html','双击开始.html'],
   ['studio/coach.html','课堂工具/coach.html'],
   ['studio/release.html','课堂工具/release.html'],
@@ -99,7 +134,7 @@ function install({home=os.homedir(),desk,mode='both'}={}){
  console.log('重新打开宿主后，请在技能列表里核对 study-coach。文件就位不能证明软件已加载或账号已登录。')
  return out
 }
-module.exports={check,install,list,listCoach,hash}
+module.exports={check,install,list,listCoach,hash,syncAgentsFile}
 if(require.main===module)try{
  const [cmd='check',mode='both']=process.argv.slice(2)
  if(!['student','check'].includes(cmd)||!['workbuddy','codex','both'].includes(mode))throw Error('用法 node tools/setup.cjs check 或 node tools/setup.cjs student [both|codex|workbuddy]')

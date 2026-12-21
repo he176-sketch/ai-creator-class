@@ -113,7 +113,7 @@ table{width:100%;border-collapse:collapse;line-height:1.56}th,td{text-align:left
 <article><h3>“我要像三角洲那样撤离。”</h3><p>“你搜到过哪件东西，捡到以后舍不得丢？”</p><p>“出口被首领守住了。你手上还剩一块电池，头盔能拿它做什么？”</p><p>孩子决定能放假脚步。接着问“能放几次？撤离后想把哪件装备带进下一局？”</p></article></div>
 <p>选重就请两人分别讲自己的“只有我才能做的一件事”，再把画风放在一起对照。要写实人物时说“今天先让人一眼认出你的装备，再做出你最想用的那一招。精细建模和全套动作留给进阶课。”</p></div></details>
 <details><summary>02　同一个 Codex 对话，怎样从角色初稿走到试玩？</summary><div class="answer">
-<p>打开桌面「AI创作课」里的「我的游戏」。四个人各说自己的。以下是老师卡住时可以示范的口述，听完换回孩子本人的想法。</p>
+<p>打开 Codex 时务必指向<strong>空目录「桌面/AI创作课/我的游戏」</strong>（不要打开外层「AI创作课」），避免看到课程文件；<code>setup.cjs</code> 已自动写入全局 <code>~/.codex/AGENTS.md</code>，防止 Codex 开场扫描目录或说“先看看有没有现成项目”。四个人各说自己的。以下是老师卡住时可以示范的口述，听完换回孩子本人的想法。</p>
 <blockquote>“先画主角参考图。回声戴橙色头盔，背着两节会发光的电池，鞋底像猫爪。用我选的像素画风，画清全身和背包，先让我看。”</blockquote>
 <p>让孩子先说哪一处满意，再说想调整的一个点。初稿后最多调 1～2 轮。<strong>14:15 助教把 4 张定稿图收进教师机</strong>，用于后台准备精绘和短片。拍板后继续同一个对话：</p>
 <blockquote>“我要做俯视角的《夜港回声》。我操控刚才的回声，在集装箱之间找电池。头盔能在远处放两次假脚步，我要引开守卫，绕过出口的首领，带着物资进绿框。先说说你理解的玩法和操作，等我确认。”</blockquote>
@@ -146,7 +146,7 @@ table{width:100%;border-collapse:collapse;line-height:1.56}th,td{text-align:left
 <article><small>01　主讲使用</small><h3>一台教师机</h3><p id="introT">这是教师机。读 README.md，按教师机流程检查文件并打开 index.html。请用小澈的例子带我试教，每次只教我当前一步，等我做完再继续。</p><div class="btns"><button data-copy="introT" class="btn">复制给教师机 Codex</button></div></article>
 <article><small>02　两台 Windows、两台 Mac 各做一次</small><h3>四台学生机</h3><p id="introS">这是学生机。读 README.md，按学生机流程部署纯数学 study-coach 技能、空「我的游戏」目录和「我的学习伙伴」GUI。保留已有文件，验收启动状态并报告未实测项。</p><div class="btns"><button data-copy="introS" class="btn">复制给学生机 Codex</button></div></article>
 </div>
-<div class="callout"><h2><span class="step-badge" style="background:#ffe0a3;color:#12272c">2-2 核对</span>装完必查四处</h2><ol><li>桌面「AI创作课」里有空的「我的游戏」、「我的作品」和「我的学习伙伴」。</li><li>双击启动学习伙伴（Mac <code>启动学习伙伴-Mac.command</code> / Windows <code>启动学习伙伴-Windows.cmd</code>），右上角显示绿色<strong>「Codex 订阅直连」</strong>。</li><li>试传一张错卷照片跑通诊断 + 草稿纸拍照批改 + 把主角艺术照交给 Codex 自动取色换皮（确认 2 秒变身）。</li><li>实测运行一次 <code>tools/export-student.cjs</code>，确认导出目录内绝无错卷照片和 <code>records.json</code>。</li></ol></div>
+<div class="callout"><h2><span class="step-badge" style="background:#ffe0a3;color:#12272c">2-2 核对</span>装完必查四处</h2><ol><li>桌面「AI创作课」里有空的「我的游戏」、「我的作品」、「我的学习伙伴」以及 <code>AGENTS.md</code>；且全局 <code>~/.codex/AGENTS.md</code> 已同步创作规则（装完请<strong>彻底重启一次 Codex</strong>）。</li><li>双击启动学习伙伴（Mac <code>启动学习伙伴-Mac.command</code> / Windows <code>启动学习伙伴-Windows.cmd</code>），右上角显示绿色<strong>「Codex 订阅直连」</strong>。</li><li>试传一张错卷照片跑通诊断 + 草稿纸拍照批改 + 把主角艺术照交给 Codex 自动取色换皮（确认 2 秒变身）。</li><li>实测运行一次 <code>tools/export-student.cjs</code>，确认导出目录内绝无错卷照片和 <code>records.json</code>。</li></ol></div>
 <details open><summary><span class="step-badge soft">2-3 实测</span>用一份模拟或真实错卷，验收纯拍照诊断与批改</summary><div class="answer">
 <p>启动 <code>我的学习伙伴</code> 后，直接把获准使用的匿名数学错卷照片（遮住姓名、学校和考号）拖入页面，<strong>不用选年级、不用打字</strong>，点「交给伙伴找错因」。</p>
 <p>核对两件事：① AI 抄出来的原题和错误步骤是否与照片一致（尤其是负号、分数线、指数）；② 进「专项训练」后在纸上写一题拍照上传「拍解题过程批改」，确认能逐行指出对错、不剧透答案、提示后不计入连续独立掌握。</p>

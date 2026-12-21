@@ -21,7 +21,7 @@
   "coach-app/theme/theme.css": "49ee79f7b8a224358988090144e6a867ea1502e1e580ad86321b104c05e18617",
   "coach-app/启动学习伙伴-Mac.command": "65b6133c4d1324db457b6369e6e1726da47c26867298f9f7d4eaf5b2c92b4a60",
   "coach-app/启动学习伙伴-Windows.cmd": "27563646cdfc02d05fd7d6d8c22d6c4f2417c40869fbf6d1e7ad1c5d4e26d433",
-  "index.html": "b05a36fc4d6a7b5b351f59e2a7a3c76734015e819547f456a652ce367c5af2ed",
+  "index.html": "58bc23a4ddf476b46f902e8ea8fe758599d50084d09467a1a3cdb1567623a847",
   "LICENSE": "aa5bba923eb54bd633f6329e44f4a269f02b13bc5359eb93367cbaa5845140fb",
   "materials/AI创作课_课前使用注意事项.pdf": "b354540973d1befa61f6d12019865493aa254f9cf649373144d1cab3b3c14100",
   "materials/AI创作课_课前使用注意事项.png": "11217cea88cbcd06f28087d660f21e1ee686a82535d4f13a31dabd90e52323cc",
@@ -79,8 +79,9 @@
   "studio/student.html": "ca96e35c0f8c9d705f0f7fd20d85c27e6112527f528d07bf41065b513896008a",
   "tools/export-student.cjs": "735cac26bb5b638276c39533ed715ad81a0492bca2bf8a7201c95efd908228f4",
   "tools/gen-manifest.cjs": "999c4300261faffb60886dcc0776d705d72c09f3f482c1995d6fa0a9c51c7134",
-  "tools/selftest.cjs": "dbd43dde83efd523f2324528881703c75a7df4b4d16689d3b8f50ddbf790877d",
-  "tools/setup.cjs": "fe1b949d8b0b9e06ed91bab19c6f5cf0d090ca6f801dd4c5793a36d890ae9578",
+  "tools/selftest.cjs": "2eb8143a8641ae2e44356aaec6c0700efaa33c595a5f8dc7562698f53b6f2576",
+  "tools/setup.cjs": "d0c6caf617465ff22096f476d1826bab7a2335a13a5099b238b6238569043968",
+  "tools/student-agents.md": "40061f8da6bf2b2b22ef28b27e70683093e17ce26a612e06a29490f2c870559a",
   "tools/student-mac.command": "e4979c1f45eb087b7cd6d0b58b7eb919f4a6ab2d0309c639bdde6ad97054a1e6",
   "tools/student-windows.cmd": "71df92ce0891e95c86030e63b7023330944ca76f92be4525a174e4ad47d95a95"
 }
