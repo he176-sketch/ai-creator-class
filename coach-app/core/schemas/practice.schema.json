@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question",
+    "step_goal",
+    "difficulty",
+    "fields",
+    "hint",
+    "solution",
+    "coach_prompt"
+  ],
+  "properties": {
+    "question": { "type": "string" },
+    "step_goal": { "type": "string" },
+    "difficulty": {
+      "type": "string",
+      "enum": ["scaffold", "standard", "transfer"]
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "answer", "unit_hint"],
+        "properties": {
+          "label": { "type": "string" },
+          "answer": { "type": "number" },
+          "unit_hint": { "type": "string" }
+        }
+      }
+    },
+    "hint": { "type": "string" },
+    "solution": { "type": "string" },
+    "coach_prompt": { "type": "string" }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "clarify_message",
+    "student_steps",
+    "is_correct",
+    "same_mistake_again",
+    "step_feedback",
+    "coach_reply"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "need_clarify"]
+    },
+    "clarify_message": {
+      "type": "string"
+    },
+    "student_steps": {
+      "type": "string"
+    },
+    "is_correct": {
+      "type": "boolean"
+    },
+    "same_mistake_again": {
+      "type": "boolean"
+    },
+    "step_feedback": {
+      "type": "string"
+    },
+    "coach_reply": {
+      "type": "string"
+    }
+  }
+}

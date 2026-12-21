@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>我的数学学习伙伴</title>
+  <link rel="stylesheet" href="/core/app.css">
+  <link id="themeCss" rel="stylesheet" href="/theme/theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <strong id="appTitle">数学学习伙伴</strong>
+        <span id="authorBadge" class="pill-subtle"></span>
+      </div>
+      <div class="topbar-actions">
+        <span id="engineBadge" class="engine-badge" title="点击重新检测本机连接状态">检测中…</span>
+        <button id="navCapture" class="nav-btn active" type="button">拍错卷</button>
+        <button id="navRecords" class="nav-btn" type="button">错题档案</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 左侧主角舞台：外观与台词完全由 theme/ 驱动 -->
+      <aside class="hero-stage" aria-label="学习伙伴形象">
+        <div class="hero-art-wrap">
+          <img id="heroImg" src="/theme/hero.jpg" alt="我的学习伙伴主角">
+          <div class="hero-gradient"></div>
+          <div class="hero-meta">
+            <div class="hero-kicker" id="heroKicker">我的专属伙伴</div>
+            <h1 id="heroName">零翼</h1>
+            <p id="heroSubtitle" class="hero-subtitle">拍下错题，一起找出反复卡住的那一步</p>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="coach-bubble" role="status" aria-live="polite">
+            <span class="bubble-tag" id="bubbleTag">伙伴留言</span>
+            <p id="coachBubble">把你做错的题拍给我，我们一起找找最早出错的那一步！</p>
+          </div>
+
+          <div class="energy-card" id="energyCard">
+            <div class="energy-head">
+              <span id="energyLabel">能量充能</span>
+              <strong id="energyText">0 / 2</strong>
+            </div>
+            <div class="energy-track" aria-hidden="true">
+              <div class="energy-fill" id="energyFill" style="width: 0%"></div>
+            </div>
+            <small id="energyNote">连续 2 道题首次独立答对（未用提示、未看讲解）即过关！</small>
+          </div>
+
+          <div class="theme-tip-box">
+            <p id="themeHint">把你的主角精绘艺术照交给 Codex 作底图和配色参考，这里 2 秒内自动换上同色系皮肤。</p>
+            <div id="themeWarn" class="theme-warn" hidden>当前皮肤配置格式有误，已自动保护回退默认人设。</div>
+            <div class="theme-actions">
+              <button id="btnResetTheme" class="btn-ghost-sm" type="button">还原默认皮肤</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧固定内核工作台 -->
+      <section class="work-panel">
+        <!-- 顶部流程指示 -->
+        <nav class="step-bar" aria-label="练习步骤">
+          <button type="button" class="step-item now" data-step="capture"><b>01</b> 拍错卷</button>
+          <button type="button" class="step-item" data-step="diagnosis" id="stepDiagBtn" disabled><b>02</b> 看错因</button>
+          <button type="button" class="step-item" data-step="practice" id="stepPracBtn" disabled><b>03</b> 专项练</button>
+          <button type="button" class="step-item" data-step="summary" id="stepSumBtn" disabled><b>04</b> 已掌握</button>
+        </nav>
+
+        <!-- 视图 1：纯拍照上传错卷 -->
+        <div id="viewCapture" class="view">
+          <h2>拍下你的数学错题</h2>
+          <p class="view-lead">拖入错卷照片、点击选图，或按 <strong>Ctrl/⌘ + V</strong> 粘贴截图。不用选年级、不用打字，直接交给伙伴找错因。</p>
+
+          <div id="dropZone" class="drop-zone drop-zone-lg" tabindex="0" role="button" aria-label="上传或拖入错题照片">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            <div class="drop-icon" aria-hidden="true">📷</div>
+            <strong>点击选择错卷照片，或把图片拖到这里</strong>
+            <span>支持 JPG / PNG / WebP · 一次最多 3 张 · 自动本地压缩识别</span>
+          </div>
+
+          <div id="previewGrid" class="preview-grid" hidden></div>
+
+          <div class="action-bar">
+            <button id="btnDiagnose" class="btn-primary" type="button">交给伙伴找错因 →</button>
+            <span id="captureHint" class="inline-note">遮住姓名、学校和考号后再拍照哦</span>
+          </div>
+
+          <!-- 仅在 AI 无法看清字迹/符号时才出现 -->
+          <div id="clarifyBox" class="alert-box warn" hidden>
+            <strong>需要你再帮我确认一下：</strong>
+            <p id="clarifyText"></p>
+            <input id="clarifyInput" class="text-input clarify-input" type="text" placeholder="只补打没看清的那一行，或重新拍清上传">
+            <div class="action-bar compact-bar">
+              <button id="btnRetryClarify" class="btn-primary" type="button">补充后再诊断 →</button>
+            </div>
+          </div>
+
+          <details class="demo-drawer">
+            <summary>手边没错卷？一键体验内置示范错题</summary>
+            <div id="demoList" class="demo-list"></div>
+          </details>
+        </div>
+
+        <!-- 视图 2：错因诊断与重复错因归结 -->
+        <div id="viewDiagnosis" class="view" hidden>
+          <div class="view-head">
+            <div>
+              <span id="diagMeta" class="meta-tag"></span>
+              <h2 id="diagTopic">错因诊断</h2>
+            </div>
+            <span id="diagEngineTag" class="engine-pill"></span>
+          </div>
+
+          <div id="repeatBanner" class="repeat-banner" hidden>
+            <div class="repeat-title">⚠ 发现重复错因！本机第 <span id="repeatCount">2</span> 次记录</div>
+            <p id="repeatSummary"></p>
+          </div>
+
+          <div class="info-card">
+            <h3>错在哪里</h3>
+            <div class="error-tag-pill" id="diagErrorTag"></div>
+            <p id="diagCause" class="cause-text"></p>
+          </div>
+
+          <div class="info-card subtle">
+            <h3>识别到的原题与步骤（请先肉眼核对一遍）</h3>
+            <div id="extractedList" class="extracted-list"></div>
+          </div>
+
+          <div class="tip-card">
+            <strong>给老师 / 家长的一句复习建议：</strong>
+            <span id="diagParentTip"></span>
+          </div>
+
+          <div class="action-bar">
+            <button id="btnStartPractice" class="btn-primary" type="button">开始针对性训练 →</button>
+            <button id="btnBackCapture" class="btn-secondary" type="button">换一道错题</button>
+          </div>
+        </div>
+
+        <!-- 视图 3：自适应循环训练（支持拍照批改过程 + 快捷填结果） -->
+        <div id="viewPractice" class="view" hidden>
+          <div class="view-head">
+            <div>
+              <span id="pracMeta" class="meta-tag"></span>
+              <h2 id="pracHeading">专项训练 · 第 1 题</h2>
+            </div>
+            <span id="diffBadge" class="diff-badge">拆步巩固</span>
+          </div>
+
+          <div class="question-card">
+            <p id="pracGoal" class="step-goal"></p>
+            <p id="pracQuestion" class="question-text"></p>
+          </div>
+
+          <div class="answer-mode-tabs" role="tablist" aria-label="作答提交方式">
+            <button id="tabPhotoWork" class="mode-tab" type="button" role="tab" aria-selected="false">📷 拍解题过程批改</button>
+            <button id="tabTypeAnswer" class="mode-tab active" type="button" role="tab" aria-selected="true">⌨️ 直接填结果</button>
+          </div>
+
+          <!-- 模式 A：拍照上传手写解题过程批改 -->
+          <div id="panelPhotoWork" class="mode-panel" hidden>
+            <div id="workDropZone" class="drop-zone drop-zone-sm" tabindex="0" role="button" aria-label="上传或拖入解题过程照片">
+              <input id="workImageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              <div class="drop-icon sm" aria-hidden="true">📷</div>
+              <strong>在草稿纸写完解题过程，拍照/拖入或按 Ctrl/⌘+V 粘贴</strong>
+              <span>最多 2 张 · 伙伴会逐行核对过程和最终结果</span>
+            </div>
+            <div id="workPreviewGrid" class="preview-grid" hidden></div>
+
+            <div id="workClarifyBox" class="alert-box warn" hidden>
+              <strong>照片有点没看清：</strong>
+              <p id="workClarifyText"></p>
+            </div>
+
+            <div id="workResultBox" class="work-result-box" hidden>
+              <div class="work-result-head" id="workResultHead"></div>
+              <div id="workSameMistake" class="repeat-inline" hidden>⚠ 注意：这一步又踩到本轮同一个老坑啦！</div>
+              <div class="work-steps-card">
+                <small>识别到的解题步骤</small>
+                <pre id="workStepsText"></pre>
+              </div>
+              <p id="workFeedbackText" class="work-feedback-text"></p>
+            </div>
+
+            <div class="action-bar" id="workActiveActions">
+              <button id="btnGradeWork" class="btn-primary" type="button">提交过程，让伙伴批改 →</button>
+              <button id="btnWorkHint" class="btn-secondary" type="button">给我小提示</button>
+              <button id="btnWorkSolution" class="btn-ghost" type="button">直接看讲解</button>
+            </div>
+          </div>
+
+          <!-- 模式 B：直接填数值结果（快捷 / 离线示范模式） -->
+          <form id="practiceForm" autocomplete="off">
+            <div id="fieldsWrap" class="answer-grid"></div>
+
+            <div class="action-bar" id="pracActiveActions">
+              <button id="btnCheckAnswer" class="btn-primary" type="submit">核对答案</button>
+              <button id="btnShowHint" class="btn-secondary" type="button">给我小提示</button>
+              <button id="btnShowSolution" class="btn-ghost" type="button">直接看讲解</button>
+            </div>
+          </form>
+
+          <!-- 两种模式共用提示、结果与解析 -->
+          <div id="hintBox" class="hint-box" hidden></div>
+          <div id="feedbackBox" class="feedback-box" role="status" hidden></div>
+          <div id="solutionBox" class="solution-box" hidden></div>
+
+          <div class="action-bar" id="pracDoneActions" hidden>
+            <button id="btnNextQuestion" class="btn-primary" type="button">继续同类题训练 →</button>
+            <button id="btnViewSummary" class="btn-secondary" type="button">先看本轮报告</button>
+          </div>
+        </div>
+
+        <!-- 视图 4：掌握报告 / 打印 -->
+        <div id="viewSummary" class="view" hidden>
+          <div class="view-head">
+            <div>
+              <span class="meta-tag" id="sumMeta">本轮训练总结</span>
+              <h2 id="sumTitle">太棒啦！你已经拿下这个考点</h2>
+            </div>
+            <span id="sumBadge" class="mastery-badge">已掌握</span>
+          </div>
+
+          <div class="info-card">
+            <h3>核心卡点</h3>
+            <p id="sumCause"></p>
+          </div>
+
+          <div class="info-card subtle">
+            <h3>本次作答轨迹（区分独立答对 vs 提示辅助）</h3>
+            <div id="attemptTrace" class="attempt-trace"></div>
+          </div>
+
+          <div class="tip-card">
+            <strong>后续巩固建议：</strong>
+            <span id="sumTip"></span>
+          </div>
+
+          <div class="action-bar no-print">
+            <button id="btnSumMore" class="btn-primary" type="button">继续拍下一道错题</button>
+            <button id="btnSumKeepGoing" class="btn-secondary" type="button">再加练一题巩固</button>
+            <button id="btnPrint" class="btn-ghost" type="button">打印 / 存 PDF</button>
+          </div>
+          <p class="footnote">本软件只保存本机匿名学习进度，不上传公开网络。连续独立答对代表本次掌握，建议隔天再抽一题复测。</p>
+        </div>
+
+        <!-- 视图 5：错题档案与重复错因雷达 -->
+        <div id="viewRecords" class="view" hidden>
+          <div class="view-head">
+            <div>
+              <span class="meta-tag">本机私有档案（不随 Git 公开上传）</span>
+              <h2>错题档案 & 重复错因雷达</h2>
+            </div>
+            <button id="btnClearRecords" class="btn-ghost-sm danger" type="button">清空记录</button>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><strong id="statTotal">0</strong><span>诊断次数</span></div>
+            <div class="stat-box"><strong id="statMastered">0</strong><span>已掌握考点</span></div>
+            <div class="stat-box"><strong id="statRepeated">0</strong><span>重复错因</span></div>
+          </div>
+
+          <div class="info-card">
+            <h3>重复高频错因</h3>
+            <div id="radarList" class="radar-list"></div>
+          </div>
+
+          <div class="info-card subtle">
+            <h3>最近学习记录</h3>
+            <div id="sessionList" class="session-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 全局思考遮罩（仅在 AI 计算期间出现，防止重复点击） -->
+  <div id="busyOverlay" class="busy-overlay" hidden aria-live="assertive">
+    <div class="busy-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <strong id="busyTitle">伙伴正在认真看题…</strong>
+      <p id="busyDesc">正在识别题目与手写步骤，通常需要 6～25 秒，请稍等。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/core/math.cjs"></script>
+  <script src="/core/app.js"></script>
+</body>
+</html>

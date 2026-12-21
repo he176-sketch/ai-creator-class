@@ -1,3 +1,3 @@
 interface:
-  display_name: "学习伙伴"
-  short_description: "对照数学错题找出卡点，生成适合本人练习的可导入练习单"
+  display_name: "数学学习伙伴"
+  short_description: "给学习伙伴定制专属 IP 皮肤；拍数学错题找重复卡点并同类练到独立掌握"

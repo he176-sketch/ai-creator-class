@@ -31,7 +31,7 @@ dialog{width:min(685px,94vw);max-height:94vh;border:0;background:#fafaf8;border-
 <details><summary>录屏、角色和配音怎样用？</summary>
 <p>① 第 2、3 段放真实操作。可选游戏截图或一段约 18 秒的实录，尽量一开始就展示关键动作。没录屏就边说边演示。</p>
 <p>② 角色定稿图用于片头和片尾。第 4 段可用 8 秒的角色短片，让同一个角色走进作业本。用高品质定稿作为 Flow 首帧，游戏内容留给实机。无视频时展示角色图或动态文字。</p>
-<p>③ 复制讲稿后选用匹配角色的 Fish Audio 声线，或直接由作者上台讲。导入一条 36 至 100 秒的完整旁白，片长会随它变化。各段按比例计时，先预听节奏。未加载配音时导出默片。素材视频均静音，过长取前段、过短停在尾帧。</p>
+<p>③ 复制讲稿后选用匹配角色的 Fish Audio 声线，或直接由作者上台讲。导入一条 20 至 120 秒的完整旁白，片长会随它变化。各段按比例计时，先预听节奏。未加载配音时导出默片。素材视频均静音，过长取前段、过短停在尾帧。</p>
 <p>④ 投屏时点击画面或按空格暂停，左右方向键翻段，Esc 退出。导出时请保留浏览器在前台，录制约需一遍片长。根据浏览器下载 MP4 或 WebM，推荐新版 Chrome 或 Edge。</p>
 </details></div>
 </section>
@@ -284,7 +284,7 @@ async function loadMedia(k,file){
  try{
   if(k==='voice'){
    ac=ac||new AudioContext();await ac.resume();const decoded=await ac.decodeAudioData(await file.arrayBuffer());
-   if(decoded.duration<36||decoded.duration>100)throw Error('请选择 36 至 100 秒的完整配音。');
+   if(decoded.duration<20||decoded.duration>120)throw Error('请选择 20 至 120 秒的完整配音。');
    releaseMedia(k);audio=decoded;assets[k]={name:file.name}
   }else{
    const image=file.type.startsWith('image/')||/\.(?:png|jpe?g|webp)$/i.test(file.name);
@@ -358,7 +358,7 @@ function loadWorks(){
  }catch(e){
   const why=e instanceof SyntaxError?'请检查 JSON 格式。直接选择当前作者的 release.json 即可。':e.message;
   $('issues').textContent=why;$('recover').hidden=false;
-  clearAll();d=null;example=false;$('invalid').hidden=false;$('invalid').textContent=why;prepare();buildMedia();status();
+  if(!d){$('invalid').hidden=false;$('invalid').textContent=why;refresh();status();}
  }
 }
 $('interview').onclick=async()=>{await copyText('采访指令',prompt);if(!$('read').open)notify('采访指令已复制。粘回孩子制作游戏的对话，让 Codex 保存 release.json。')};
@@ -380,5 +380,6 @@ document.addEventListener('keydown',e=>{
  if(!cast&&e.target.matches('input,button,summary,textarea'))return;
  if(e.code==='Space'){e.preventDefault();togglePlay()}else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek(times[Math.max(0,Math.min(6,current+(e.key==='ArrowLeft'?-1:1)))])}
 });
+window.addEventListener('beforeunload',e=>{if((!example&&d)||busy){e.preventDefault();e.returnValue=''}});
 prepare();buildMedia();status();
 </script></html>

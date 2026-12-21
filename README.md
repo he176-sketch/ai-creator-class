@@ -1,48 +1,68 @@
 # AI 创作课 · 教师交接
 
-**[下载完整资料包](https://github.com/he176-sketch/ai-creator-class/archive/refs/heads/main.zip)**　解压一次，双击最外层的 **index.html**。在「试教」先看小澈的 81 秒示范，再照着下方三步做。三位老师只需这一个入口。浏览器用新版 Chrome 或 Edge。
+**[下载完整资料包](https://github.com/he176-sketch/ai-creator-class/archive/refs/heads/main.zip)**　解压一次，双击最外层的 **index.html**。备课与离线演示免账号；**学生机实战造游戏、拍错卷诊断与拍照批改过程，需提前备好已登录的 Codex（吃本机订阅额度，免另填 API Key）及网络。**
+
+> **新手老师阅读顺序**：打开 `index.html` 后，严格按顶部编号走即可：**① 先看懂课**（约 15 分钟）→ **② 准备电脑**（约 20 分钟）→ **③ 正式上课**（打印分工表 + 打开课堂投屏），卡壳随时查 **④ 现场急救**。
+
+## 新版 4 小时教学路线（网页版已同步）
+
+| 时段 | 投屏页 | 环节 | 关键变化 |
+| --- | --- | --- | --- |
+| 13:30–13:55 | 01–06 | 破冰与立项 | 选玩法、画风、主角剪影特征，压缩双案例重复讲解。 |
+| 13:55–15:10 | 07–12 | 作品①：高自由度做游戏 | 同对话出定稿并打磨试玩；**14:15 助教收主角图，15:00 收实机短录**。 |
+| 15:10–15:20 | 13 | 中场休息 | 助教确认可重开，**优先出好 4 张主角精绘艺术照**并拷回学生机（三合一视觉母版）。 |
+| 15:20–15:30 | 14–15 | 三合一亮相 + 跨龄 3 分钟引入 | 发回精绘艺术照；砍掉初一方程集体讲题，五年级到初三都能秒懂闭环。 |
+| 15:30–16:25 | 16–18 | 作品②：艺术照换皮 + 实测学习伙伴 | 15m 用精绘艺术照作底图取色改 `theme/`（2 秒热刷新）+ 40m 纯拍照诊错卷、拍过程批改；**助教用同图后台跑 Flow 与合短片**。 |
+| 16:25–16:45 | 19–21 | 试讲彩排 + 脱敏打包 | 第 19 页放样片、同桌 30 秒盲听；助教用 `export-student.cjs` 脱敏导出（不再让学生填 14 项表）。 |
+| 16:45–17:30 | 22 | 个人发布会 + Git 链接带走 | 短片镇场（未完课后补发）+ 现场实机演示；发 Git/扫码链接 + 离线脱敏包双保险。 |
 
 ## 备课和投屏
 
 | 什么时候用 | 打开哪一份 | 怎么用 |
 | --- | --- | --- |
-| 课前准备 | [一页注意事项](materials/AI创作课_课前使用注意事项.pdf) · [微信图片版](materials/AI创作课_课前使用注意事项.png) | 备好真实错题，安排三位老师试教和五台电脑联测。 |
-| 练习带课 | [教师逐页带课指南 · 13 页](materials/教师逐页带课指南.pdf) · [先看第 7、8 页示例](materials/教师带课示例_第7和8页.png) | 左边看学生画面，右边练开场和追问。末页有错卷和发布台操作。 |
-| 正式上课 | [下载 PowerPoint · 22 页含教师备注](https://github.com/he176-sketch/ai-creator-class/raw/refs/heads/main/materials/AI创作课_课堂投屏与教师备注.pptx) · [预览课堂画面](materials/课堂投屏选页.jpg) | 使用演讲者视图，把备注留在教师机。需要十种画风、样片和分步揭晓时，解压后打开「正式上课」里的「打开课堂投屏」。 |
+| 课堂主控 | [教师工作台 `index.html`](index.html) · [新版交互投屏 `studio/class.html`](studio/class.html) | 方向键翻页、M 选页、F 全屏；第 1 页已移除剧透样片按钮，留到第 19 页。 |
+| 新版学习伙伴 | [`coach-app/INSTALL.md`](coach-app/INSTALL.md) | 固定内核 + IP 皮肤层；Mac 双击 `启动学习伙伴-Mac.command`，Windows 双击 `.cmd`。 |
+| 助教后台出片 | [`studio/release.html`](studio/release.html) | 教师/助教后台用固定规则提示词合片，16:40 止损；校验失败不会误清已载素材。 |
+| 打印与离线投屏 | [课前注意事项](materials/AI创作课_课前使用注意事项.pdf) · [微信图片版](materials/AI创作课_课前使用注意事项.png) · [逐页指南 13 页](materials/教师逐页带课指南.pdf) · [PowerPoint 22 页](materials/AI创作课_课堂投屏与教师备注.pptx) | 均已与新版网页路线和教师备注完全同步。 |
 
-**试教请另备一份获准使用的真实数学作业或错卷。** 尽量选同一学生在同一考点的两次作答，拍清原题、手写步骤和答案，遮住姓名、学校和考号。先用包内虚构题熟悉操作，再用真题核对识别、错因和新题。真实材料留在个人设备，不提交到这个公开仓库。
+**隐私红线**：试教和上课用到的真实数学作业/错卷须遮住姓名、学校和考号，只留在学生机本地，**绝不提交到公开仓库**。
 
 ## 让 Codex 帮你准备这台电脑
 
-在解压后的项目目录打开 Codex。选下面一句发给它。老师在各自的电脑上先练，现场共用一台教师机，再逐台准备四台学生机。
+在解压后的项目目录打开 Codex，复制对应的一句话发给它：
 
 > 这是教师机。读 README.md，按教师机流程检查文件，打开 index.html，带我用小澈的虚构案例跑完一次。请一步一步来，等我做完一步再说下一步。
 
-> 这是学生机。读 README.md，按学生机流程在当前用户下部署学习伙伴和本地页面，不要覆盖已有作品或技能。验收后告诉我桌面入口、空游戏文件夹和还需人工验证的项目。
-
-## 三个人怎么练
-
-先各自试玩、带零翼纠错、导出一部发布片。再对照逐页指南，轮流扮演学生、老师和旁听家长。点「正式上课」，打印一页流程和分工表。课堂先听孩子说想玩的那一局，建议把样片留到第 19 页。
-
-**选玩法 → 构思世界和主角 → 口述生成游戏 → 试玩 → 精绘角色 → 同名伙伴纠错 → 制作发布片 → 四人分别登台**
+> 这是学生机。读 README.md，按学生机流程部署纯数学 study-coach 技能、空「我的游戏」目录和「我的学习伙伴」GUI，不要覆盖已有作品或技能。验收后告诉我启动方式、空游戏目录和未实测项。
 
 ## 给接手的 Codex
 
-1. **教师机**。在项目根目录执行 `node tools/setup.cjs check`，用系统浏览器打开 `index.html`。无需网站服务器、npm 安装或模型密钥。示范依次用 `materials/demo.mp4`、两场游戏、学习伙伴、发布台。演练素材都在 `materials`。试教时打开 `materials/教师逐页带课指南.pdf` 对照练习。课堂优先用 `studio/class.html`，方向键翻页，M 选页，F 全屏。用 PowerPoint 时另开 `materials/demo.mp4` 播放样片。需要在教师机使用错题技能时，按下方表格第一行仅复制技能。可选执行 `node tools/selftest.cjs`，用临时目录验证学生机部署和发布稿检查。
-2. **学生机**。在项目根目录执行 `node tools/setup.cjs student`。脚本将 `skills/study-coach` 整体复制到当前用户的 `.codex/skills` 与 `.workbuddy/skills`，不改平台设置、不下载软件、不覆盖不同版本。选用单一平台可在命令末尾加 `codex` 或 `workbuddy`。不用把教师示例游戏拷给学生。桌面出现「AI创作课」，若已有作品会另建带序号的目录。按脚本输出的路径打开「我的游戏」，确认文件夹为空。孩子决定创意并亲自口述，按平台适龄要求由教师协助操作和提交。沿用同一个 Codex 对话、看角色初稿、至多再调两轮、确认规则后生成和试玩。学习和发布环节再双击「双击开始.html」。
-3. **找不到 node 时**。先查 Codex 自带运行环境。也可用 `tools/student-mac.command` 或 `tools/student-windows.cmd`。没有运行时就由 Codex 按下列对应关系复制，免安装其他工具。已有同名文件夹请先核对，用全新桌面目录保护作品。教师机直接打开首页，并逐个检查其中的样片、投屏和两个工具。
-4. **技能验收**。重启宿主，在 Codex 里查找 `$study-coach`，或在 WorkBuddy 本地技能中选 `study-coach`。未列出时从技能管理导入 `skills/study-coach` 文件夹，仍未列出可把其中的 SKILL.md 及 references/example.json 指给 Codex 按本地文件执行。只需一个宿主成功。用首页「电脑准备」里的虚构错题试一次。从对话回到学习伙伴导入 `练习单.json`，核算一道新题。用照片时，点「我的错题」选年级，文字留空，只点一次「复制请求」。在技能对话中粘贴并附照片，生成练习单后回原网页导入。文件复制成功、软件已加载、真实手写题已识别要分开报告。
-5. **发布验收**。按首页「试教」演练七段发布稿。回到孩子原来的游戏对话，使用发布台的「复制采访指令」，口述补充玩法和练习结果。把生成的 `release.json` 导入发布台。缺少关键事实先追问，禁止编造名字、成本、未实现玩法和提分效果。只使用创作昵称。实机、角色图、Flow 片段、获准使用的旁白按需加入。孩子与老师核实后投屏或导出。每位孩子的个人文件留在本机，不提交到本公开仓库。
+1. **教师机**：在项目根目录执行 `node tools/setup.cjs check`，用系统浏览器打开 `index.html`。需要提前试体验新版学习伙伴时，双击 `coach-app/启动学习伙伴-Mac.command`（或 Windows `.cmd`）。可选运行 `node tools/selftest.cjs` 与 `node coach-app/test.cjs` 做全量自检。
+2. **学生机**：在项目根目录执行 `node tools/setup.cjs student`。脚本会将纯数学版 `skills/study-coach` 复制到 `.codex/skills` 和/或 `.workbuddy/skills`（末尾可加 `codex` 或 `workbuddy`），并把完整 `coach-app/`（排除 `data/` 隐私数据）部署到桌面 `AI创作课/我的学习伙伴/`，同时新建空的 `我的游戏/` 和 `我的作品/`，不覆盖已有作品或不同版本技能。
+3. **找不到 Node 时**：启动脚本会自动探测 Codex 自带 Node 运行环境；也可用 `tools/student-mac.command` 或 `tools/student-windows.cmd`，或按下方对应表手工复制。
+4. **验收清单**：
+   - 双击启动 `我的学习伙伴`，右上角显示绿色 **「Codex 订阅直连」**（Mac 如遇 Gatekeeper 拦截，右键 → 打开）。若暂无 Codex 订阅，也可在 `我的学习伙伴/data/api.local.json` 配置兼容 OpenAI Vision + JSON Schema 的 API Key，或体验内置示范题。
+   - **纯拍照诊断 + 拍照批改**：直接拖入匿名错卷照片（无需选年级/打字），确认能识别原题、标出重复错因；进入专项训练后在纸上写一题拍照上传批改。
+   - **2 秒自动换皮肤（三合一视觉统一）**：把主角精绘艺术照附给 Codex 作底图和配色参考（技能铁律：**仅修改 `theme/`，禁改 `core/` 与 `data/`**），确认浏览器 2 秒内自动换上同色系皮肤。
+5. **助教后台出片与课末脱敏 Git 导出**：
+   - 短片由创作助教在教师机 `studio/release.html` 后台并行制作，不卡学生主线；配音时长已放宽为 20–120 秒，16:40 未完成直接转现场实机演示。
+   - 课末技术助教逐台运行一键白名单脱敏导出脚本：
+     ```bash
+     node tools/export-student.cjs --source "<桌面/AI创作课>" --out "<新的空导出目录>" --nick "<创作昵称>" --game "<游戏名>"
+     ```
+     脚本**物理排除**所有 `data/records.json`、`data/uploads/*`、`data/api.local.json`、`*.sqlite*` 与作答文件，并生成带作品主页 `index.html`（开启 GitHub Pages 后扫码即可玩游戏）和 `study-coach/INSTALL.md`（回家发给家里 AI 即可启动学习伙伴）。
+6. **重新生成校验清单**：如修改了仓库内任何文件，运行 `node tools/gen-manifest.cjs` 即可更新 `tools/files.json`。
 
 | 无 Node 时从这里复制 | 复制到 |
 | --- | --- |
-| `skills/study-coach/` 整个目录，含 LICENSE 和 NOTICE | 用户主目录 `.codex/skills/study-coach/` 和／或 `.workbuddy/skills/study-coach/` |
-| `studio/student.html` | 桌面 AI创作课／双击开始.html |
-| `studio/coach.html`、`studio/release.html`、`skills/study-coach/references/example.json` | 同一桌面目录的「课堂工具」内，保留文件名 |
-| 新建两个空目录 | 同一桌面目录的「我的游戏」和「我的作品」 |
+| `skills/study-coach/` 整个目录 | 用户主目录 `.codex/skills/study-coach/` 和/或 `.workbuddy/skills/study-coach/` |
+| `coach-app/`（排除 `data/` 内隐私文件，保留 `data/.gitignore`） | 桌面 `AI创作课/我的学习伙伴/` |
+| `studio/student.html` | 桌面 `AI创作课/双击开始.html` |
+| `studio/coach.html`、`studio/release.html`、`skills/study-coach/references/example.json` | 同一桌面目录 `课堂工具/`（备用） |
+| 新建两个空目录 | 同一桌面目录 `我的游戏/` 和 `我的作品/` |
 
-## 交付范围
+## 交付范围与许可
 
-- 投屏、内置虚构练习和字幕发布台可离线用。实际生成游戏、读新题照片、生成练习单及视频转场取决于所用宿主、登录状态和网络。技能本身无需另填 API 密钥。网页不会自动把照片发到聊天软件，文件由使用者导入。数值核对不代替对推理过程的检查。
-- 公开示范片使用原创配乐、画面文字和虚构作答。两人五日的开发预算是示范假设，不能套给学生作品。真实课堂的照片、账号、语音、答卷与访问令牌不随包分发。
-- 学习伙伴改编自 [K12 Smart Teacher 1.2.0](https://github.com/shellery1988/k12-smart-teacher/tree/fb01eecb0d64c566ff8606802c9e586420708a7f)，保留 [MIT 原文](skills/study-coach/LICENSE) 和 [修改说明](skills/study-coach/NOTICE)。仅移植开源技能，不含腾讯客户端、账号或模型。课堂游戏示范所用 [Three.js](materials/Three-LICENSE.txt) 与 [Noto Sans SC](materials/NotoSansSC-OFL.txt) 声明随包附上。
+- 新版纯数学学习伙伴 `coach-app/` 为零 npm 依赖本地服务，默认仅监听 `127.0.0.1`；支持 `codex exec` 本机订阅直连、OpenAI 兼容 API 及离线 4 组示范题三种模式。
+- 公开示范片使用原创配乐、画面文字和虚构作答，两人五日开发预算仅为课堂估算假设。真实课堂照片、账号、答卷、语音与 API 密钥均不入库。
+- 本仓库原创课程文档与工具按根目录 [MIT LICENSE](LICENSE) 发布。`skills/study-coach/` 改编自 [K12 Smart Teacher 1.2.0](https://github.com/shellery1988/k12-smart-teacher/tree/fb01eecb0d64c566ff8606802c9e586420708a7f)（保留 [MIT LICENSE](skills/study-coach/LICENSE) 与 [修改说明](skills/study-coach/NOTICE)），已精简为纯数学课堂版。示范游戏所用 [Three.js](materials/Three-LICENSE.txt) 与 [Noto Sans SC](materials/NotoSansSC-OFL.txt) 声明随包附上。

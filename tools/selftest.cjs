@@ -2,7 +2,8 @@
 // Tests use a temporary home and desktop. No host accounts, network or student work.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const assert=require('node:assert/strict'),vm=require('node:vm')
-const {check,install,list,hash}=require('./setup.cjs')
+const {check,install,list,listCoach,hash}=require('./setup.cjs')
+const {exportStudent}=require('./export-student.cjs')
 const source=(...names)=>path.join(__dirname,'..',...names)
 check()
 const html=fs.readFileSync(source('studio','release.html'),'utf8')
@@ -49,6 +50,13 @@ try{
    if(fs.existsSync(dst))for(const f of list(source('skills','study-coach')))
     assert.equal(hash(path.join(dst,f)),hash(source('skills','study-coach',f)))
   }
+  // 检查新版纯数学学习伙伴 GUI 部署
+  for(const rel of listCoach()){
+   const dst=path.join(entry,'我的学习伙伴',rel)
+   assert.ok(fs.existsSync(dst),'缺少部署文件 '+rel)
+   assert.equal(hash(dst),hash(source('coach-app',rel)))
+  }
+  assert.ok(!fs.existsSync(path.join(entry,'我的学习伙伴','data','records.json')))
   for(const name of ['coach.html','release.html'])assert.equal(hash(path.join(entry,'课堂工具',name)),hash(source('studio',name)))
   const saved=path.join(entry,'我的游戏','作品.html')
   fs.writeFileSync(saved,'保留')
@@ -59,8 +67,32 @@ try{
   assert.throws(run,/未覆盖/)
   assert.equal(fs.readFileSync(existing,'utf8'),'本机已有技能')
  }
+
+ // 检查一键脱敏导出脚本的隐私防泄露断言
+ const mockHome=path.join(temp,'export-home'),mockDesk=path.join(mockHome,'desk')
+ const studentDir=install({home:mockHome,desk:mockDesk,mode:'codex'})
+ fs.writeFileSync(path.join(studentDir,'我的游戏','index.html'),'<!doctype html><title>我的游戏</title>')
+ const dataDir=path.join(studentDir,'我的学习伙伴','data')
+ fs.mkdirSync(path.join(dataDir,'uploads'),{recursive:true})
+ fs.writeFileSync(path.join(dataDir,'records.json'),'{"secret":"真实错题"}')
+ fs.writeFileSync(path.join(dataDir,'uploads','exam.jpg'),'FAKE_EXAM_PHOTO')
+ fs.writeFileSync(path.join(dataDir,'api.local.json'),'{"apiKey":"sk-secret"}')
+ fs.writeFileSync(path.join(studentDir,'我的游戏','真实作答.json'),'{}')
+
+ const exported=path.join(temp,'exported-repo')
+ const expRes=exportStudent({source:studentDir,out:exported,nick:'小测试',game:'测试大冒险'})
+ assert.equal(expRes.gameEntry,'game/index.html')
+ assert.ok(fs.existsSync(path.join(exported,'index.html')))
+ assert.ok(fs.existsSync(path.join(exported,'README.md')))
+ assert.ok(fs.existsSync(path.join(exported,'study-coach','INSTALL.md')))
+ assert.ok(fs.existsSync(path.join(exported,'study-coach','theme','persona.json')))
+ assert.ok(fs.existsSync(path.join(exported,'study-coach','data','.gitignore')))
+ assert.ok(!fs.existsSync(path.join(exported,'study-coach','data','records.json')))
+ assert.ok(!fs.existsSync(path.join(exported,'study-coach','data','uploads','exam.jpg')))
+ assert.ok(!fs.existsSync(path.join(exported,'study-coach','data','api.local.json')))
+ assert.ok(!fs.existsSync(path.join(exported,'game','真实作答.json')))
 }finally{
  console.log=log
  fs.rmSync(temp,{recursive:true,force:true})
 }
-console.log('临时目录安装、重新运行、已有作品和技能保护检查通过。宿主是否可用需在现场确认。')
+console.log('临时目录安装（含新版 GUI）、已有作品/技能保护及脱敏 Git 导出防泄露检查通过。')

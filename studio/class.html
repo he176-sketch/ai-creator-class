@@ -53,8 +53,8 @@ const game='我的游戏',design='主角与规则',build='开工与试玩',coach
 add('今天，我是游戏制作人','开场','',
  bg('pencil')+tag('AI 创作课　 /　13:30 — 17:30')+
  box(70,196,860,'<h1 style="font-size:108px;line-height:1.17">今天，我是<br><em>游戏制作人</em>。</h1>')+
- box(78,524,710,'<p>做一款自己想玩的游戏。<br>让主角当学习伙伴，再把作品介绍给大家。</p>','font-weight:680')+
- box(78,705,545,demo()));
+ box(78,524,710,'<p>亲手做一款自己想玩的游戏。<br>再把主角变成你的专属数学学习伙伴。</p>','font-weight:680')+
+ box(78,712,720,'<p><em>哪条游戏规则，今天由你来定？</em></p>'));
 add('最想再玩一次的是哪一刻？',game,'dark',
  tag('聊聊你玩过的游戏')+title('哪一刻，让你想再来一局？')+
  box(78,254,1444,fig('10','最后一个弯，反超第一名',465,312)+fig('02','只剩一点血，还能守住塔',465,312)+fig('04','背着战利品，惊险撤离',465,312),'display:flex;justify-content:space-between')+
@@ -64,7 +64,7 @@ add('选一种玩法，再加一招',game,'blue',
  box(78,165,824,'<h2 style="font-size:84px">给你一辆赛车，<br>你会加什么？</h2>')+
  box(78,463,720,'<p class="quote">“我想开坦克去赛车。<br>　能开炮，但会被后坐力推慢。”</p>')+
  box(78,707,1420,'<p>最后一圈，你会在哪一段开炮？ <em>还有别的用法吗？</em></p>'));
-add('决定你的世界',design,'mist',tag('13:45　 /　世界观')+title('如果比赛换个地方，规则会怎样？')+
+add('决定你的世界',design,'mist',tag('13:40　 /　世界观')+title('如果比赛换个地方，规则会怎样？')+
  box(78,251,1444,fig('03','霓虹航道',465,323)+fig('08','云海仙山',465,323)+fig('05','悬空群岛',465,323),'display:flex;justify-content:space-between')+
  box(78,695,1450,'<p>比如，<em>悬空岛之间没有路</em>。选手得靠什么到达下一座岛？</p>'));
 add('从画面里选出喜欢的风格',design,'',tag('美术选择　 /　开局场景截图')+title('哪种画风最像你的世界？')+
@@ -76,10 +76,10 @@ add('设计一眼就能认出的主角',design,'blue',
  box(900,393,600,row(1,'它叫什么，住在哪里？')+row(2,'哪里最特别？','头顶的蓝色光环，还是肩上的飞翼？')+row(3,'这个特征有什么用？','光环飞出去，能带回什么？')));
 add('主角的初稿和定稿',design,'',
  '<div style="background:#fbf5ed;position:absolute;inset:0;z-index:-2"><img src="slides/actor0.jpg" alt="" style="position:absolute;left:254px;top:-31px;width:1600px;height:900px"></div><div class="scrim" style="background:linear-gradient(90deg,#fbf5ed 25%,#fbf5ed00 55%)"></div>'+
- tag('角色参考图　 /　示例・零翼')+
+ tag('13:55　 /　主角定稿　·　示例・零翼')+
  box(78,138,725,'<h2>你来当美术指导</h2>')+
  box(78,269,630,'<p>在同一个 Codex 对话里说出你的设计。</p><p style="font-weight:800;font-size:37px;margin:20px 0 27px">“先画一张主角参考图。它叫零翼，有金色面罩、红色飞翼，胸口有一盏圆灯。让我先看看全身。”</p><p>看完初稿，说出最想保留的地方，<br>再说哪一处想换个样子。</p>')+
- box(78,706,750,'<p><em>初稿之后最多调整两轮，你选定稿。</em></p>'));
+ box(78,706,860,'<p><em>初稿后最多调 1～2 轮，定稿交给助教备好彩蛋。</em></p>'));
 add('推塔时，全队怎么过桥？',design,'lilac',tag('原创玩法示例　 /　英雄推塔')+title('小兵一过桥就被拦住，怎么办？')+
  big('02',78,256,899,'渡口争夺')+box(1023,255,508,'<h3><em>“我想做推塔游戏。”</em></h3><p style="margin-top:30px">塔在守着什么？你想发明一个怎样的英雄带队过桥？</p><p style="margin-top:34px;font-weight:800">“我的剑客能掀起一阵风，把小兵送到对岸，可他自己会留在原地。”</p><p style="margin-top:34px"><em>对手怎样阻止他？</em></p>'));
 add('搜到的电池，还能怎么用？',design,'dark',tag('原创玩法示例　 /　搜打撤')+title('出口被守住了，背包里只剩一块电池。')+
@@ -98,47 +98,48 @@ add('先玩一次，再说发生了什么',build,'mist',tag('试玩　 /　亲�
  box(954,207,565,row(1,'先试你的独门招式','说说你按了什么，期待发生什么。')+row(2,'请同桌挑战一局','他能看懂目标吗？卡在了哪里？')+row(3,'把差别说给 Codex 听','只挑最影响这局游戏的一处，再试一次。'))+
  box(78,733,1460,'<p><em>“我按了跳跃，角色刚起跳就落下了。我要能越过旋转杆，但不能飞过整条跑道。”</em></p>'));
 add('休息十分钟','休息','',
- bg('crane')+tag('15:20　 /　中场休息')+box(78,196,925,'<h1>十分钟后，<br>再见你的主角。</h1>')+box(78,579,826,'<p>保存游戏和主角定稿。<br>起身走走，喝点水。<em>15:30 继续。</em></p>'));
-add('从游戏走向海报',build,'',
- tag('15:30　 /　同一个主角，两种画面')+title('你的主角，准备好登上大银幕了吗？')+
- box(78,240,1444,fig('action','游戏实机　·　零翼飞过战场',707,398)+fig('wing','精绘定稿　·　零翼的电影镜头',707,398),'display:flex;justify-content:space-between')+
- box(78,728,1460,'<p>核对你的参考图和实机。<em>哪三个特征一定要保留？</em> 让 AI 把材质、光线和动作画得更精彩。</p>'));
-add('你的主角走进作业本',coach,'',
- bg('return','linear-gradient(90deg,#fff5e9f5 0%,#fff5e9bd 28%,transparent 65%)')+
- tag('15:45　 /　我的学习伙伴')+
- box(78,189,896,'<h2 style="font-size:83px">“等等，这是<br>　谁的作业本？”</h2>')+
- box(82,491,740,'<p>小澈给游戏里的机甲安排了新任务。<br>它现在叫<em>零翼错题教练</em>。</p><p style="margin-top:48px;font-weight:800">你的主角，准备怎么帮你学习？</p>'));
-add('从两道旧题找出同一步',coach,'mist',tag('小澈的虚构错题　 /　七年级数学 · 去括号')+
- title('两次写错的地方，有什么共同点？')+
- box(78,244,1440,['<small>其中一道题</small><div class="eq">2 − 3(x − 2) = −4</div><small>写下的第一步</small><div class="eq">2 − 3x <span class="wrong">− 6</span> = −4</div>','<small>另一道题</small><div class="eq">4 − 2(x − 5) = 0</div><small>写下的第一步</small><div class="eq">4 − 2x <span class="wrong">− 10</span> = 0</div>'].map(s=>'<div style="width:706px;padding:41px 50px;background:#fff;line-height:2.2;border-top:6px solid var(--leaf)">'+s+'</div>').join(''),'display:flex;gap:28px')+
- box(78,660,1450,'<div class="hintbox"><button class="cta" onclick="reveal(1,this)">看看零翼的追问　→</button><p id="proof1" class="hide" style="font-size:34px"><em>−3 乘 −2，得正六还是负六？</em><br>再看另一道题，第二项应该是什么符号？</p></div>'));
-add('换一道题，自己试一次',coach,'sea',
- tag('独立试一题　 /　七年级数学示范')+
- box(78,153,738,'<h2 style="font-size:75px">这一次，<br>请你先写第一步。</h2><p style="margin-top:47px">去掉括号，再算出未知数。<br>说说你怎么确定第二项的符号。</p>')+
- box(801,166,733,'<div class="eq" style="font-size:63px">9 − 2(x − 3) = x</div><div id="proof2" class="hide"><div class="eq" style="margin-top:28px">9 − 2x <em>+ 6</em> = x<br>15 = 3x<br><em>x = 5</em></div><p style="margin-top:22px;font-size:31px">两个负数相乘，得到正数。</p></div>','padding:51px;background:#052f32;border-radius:6px')+
- box(78,689,690,btn('做完再看解法','reveal(2,this)')));
-add('让你的伙伴带你练一轮',coach,'',
- tag('轮到你了　 /　用你的主角和创作昵称')+title('给学习伙伴起好名字，来试一轮。')+
- box(78,251,704,row(1,'选题','打开学习伙伴，选自己的年级和已学的考点。')+row(2,'比较两次解题过程','哪里总是出错？让伙伴先给一句提示。')+row(3,'试一道新题','先独立作答，再看解析和练习记录。')+row(4,'留一次复测','隔天换一道新题，看看自己还能不能做对。'))+
- box(850,246,671,media('fr807','零翼走进作业本','width:100%;border-radius:5px')+'<p style="font-size:33px;margin-top:23px"><em>请用自己的话说一句。</em><br>“刚才我卡在哪里？哪一步我能自己做了？”</p>'));
-add('给自己的作品做发布片',pitch,'dark',
+ bg('crane')+tag('15:10　 /　中场休息')+box(78,196,925,'<h1>十分钟后，<br>领你的电影海报。</h1>')+box(78,579,826,'<p>保存游戏和主角定稿。助教趁休息出好你的精绘艺术照。<br>起身走走，喝点水。<em>15:20 回来领惊喜。</em></p>'));
+add('同一个主角，三合一变身',build,'',
+ tag('15:20　 /　一张精绘艺术照，贯穿三件作品')+title('同一张艺术照，让三处画面完全统一。')+
+ box(78,240,1444,fig('action','① 游戏实机主角',465,305)+fig('wing','② 学习伙伴底图与配色',465,305)+fig('fr807','③ 发布短片电影首帧',465,305),'display:flex;justify-content:space-between')+
+ box(78,650,1444,'<p>先拿到属于你的<em>主角精绘艺术照</em>，不用凭空想配色！<br>学习伙伴和发布短片共用这张视觉母版，<em>一看就是同一位主角的作品宇宙。</em></p>'));
+add('三分钟看懂学习伙伴',coach,'mist',
+ tag('15:23　 /　五年级到初三都能用')+title('一个好教练，绝不直接剧透答案。')+
+ box(78,240,700,row(1,'拍下错卷','不用选年级、不用打字，直接拖图或粘贴截图。')+row(2,'抓出重复错因','找出最早写错的那一步，同类老坑自动警报。'))+
+ box(830,240,690,row(3,'草稿纸写完，拍照批改','主角会逐行核对过程，不只看最后数字。')+row(4,'连续 2 题独立答对','未用提示一次答对，才能给主角充满能量条！'))+
+ box(78,712,1444,'<p><em>不管你在学小数、分数还是方程，用的都是这同一套闭环。</em></p>'));
+add('15 分钟以艺术照换皮肤',coach,'dark',
+ bg('return','linear-gradient(90deg,#0c1522f2 0%,#0c1522de 46%,#0c152255 100%)')+
+ tag('15:30　 /　精绘艺术照做底图和配色参考')+
+ box(78,162,780,'<h2 style="font-size:74px">丢进艺术照，<br><em>2 秒自动取色变身</em>。</h2>')+
+ box(78,438,770,'<p class="quote" style="font-size:34px">“用这张精绘艺术照当我的学习伙伴底图，直接按画面取色生成皮肤。主角叫回声，说话干脆酷一点，答错了别直接告诉我答案。”</p>')+
+ box(78,708,1360,'<p><em>只换底图、配色和台词，不动核心功能。</em> 跟你的游戏和发布片保持 100% 视觉统一！</p>'));
+add('拍下真错卷，练到独立过关',coach,'sea',
+ tag('15:45　 /　打开「我的学习伙伴」')+title('轮到你的主角，批改你的数学题了。')+
+ box(78,242,704,row(1,'拍错卷（或点内置示范）','遮住姓名和学校，只拖入或粘贴错题照片。')+row(2,'看错因和重复警报','先肉眼核对它认出来的原题和错步对不对。')+row(3,'草稿纸写题，拍照批改','算对了充能 +1；算错了改完重拍，先别点讲解。')+row(4,'充满能量条过关','连续 2 道新题首次独立答对，才算真的拿下！'))+
+ box(850,246,671,media('fr807','零翼走进作业本','width:100%;border-radius:5px')+'<p style="font-size:33px;margin-top:23px"><em>写完一题，记得问自己：</em><br>“我刚才卡在哪一步？现在靠什么检查？”</p>'));
+add('看看你的重复错因档案',coach,'',
+ tag('16:15　 /　错题档案 & 重复错因雷达')+title('同一个老坑，不会再掉进去第二次。')+
+ box(78,246,720,row(1,'点右上角「错题档案」','看看本机帮你自动记下了哪些常错知识点。')+row(2,'找出出现最多次的标签','它就是你下次考试最该先检查的那一步。')+row(3,'记住一句话上台讲','“我的伙伴帮我抓住了____，现在我会____。”'))+
+ box(850,244,670,media('action','游戏实机与专属伙伴','width:100%;border-radius:5px')+'<p style="font-size:31px;margin-top:22px"><em>所有错卷照片和练习记录只留在本机</em>，绝不公开上传。</p>'));
+add('作品发布会怎么讲',pitch,'dark',
  bg('wing','linear-gradient(90deg,#132134ff 0%,#101e31fa 23%,#101e31cd 38%,#101e3100 69%)')+
- tag('16:25　 /　我的 AI 产品发布片')+
+ tag('16:25　 /　发布会示范片')+
  box(78,150,829,'<h2 style="font-size:80px;line-height:1.23">只看一遍，<br>你会记住什么？</h2>')+
- box(83,427,774,'<p style="font-size:40px">谁做了<em>什么游戏</em>？<br>主角叫什么？<br>它怎么变成了<em>学习伙伴</em>？</p>')+
+ box(83,427,774,'<p style="font-size:40px">谁做了<em>什么游戏</em>？<br>主角和独创规则是什么？<br>它怎么帮你<em>抓住了数学错因</em>？</p>')+
  box(78,693,800,demo()));
-add('选出三段最能说明作品的画面',pitch,'',tag('画面选择　 /　把实机和角色故事接起来')+title('这三个画面，各讲一件事。')+
- box(78,240,1444,fig('action','游戏实机',465,260)+fig('wing','角色登场',465,260)+fig('fr807','来到作业本上',465,260),'display:flex;justify-content:space-between')+
- box(78,594,1444,['选出最能看懂玩法的一段。<br>演示你设计的规则。','从精绘定稿出发，为你的主角<br>选一个标志性动作。','接上真实的学习伙伴界面。<br>展示两道旧题和一次新练习。'].map(t=>'<p style="width:465px;font-size:30px">'+t+'</p>').join(''),'display:flex;justify-content:space-between')+
- box(78,734,1444,'<p><em>用你自己的话讲这一局。</em> AI 整理好介绍后，听听有没有漏掉你最得意的设计。</p>'));
-add('先说给同桌听',pitch,'lilac',tag('发布前　 /　试讲三十秒')+title('把作品名遮住，同桌还能说出来吗？')+
- box(78,254,906,'<small style="color:var(--accent)">小澈的试讲　 /　虚构作品示例</small><p style="font-size:35px;font-weight:700;line-height:1.67;margin-top:18px">“我是<em>小澈</em>。我用 AI 做了机甲撤离游戏<em>《余焰归航》</em>。我设计的机甲叫<em>零翼</em>，有一对红色飞翼。<br><br>我设计了两种难度。挑战模式要拿两枚数据芯，在绿圈里守住一秒才能撤离。<br><br>我还做了<em>零翼错题教练</em>。它能对照两次旧题，找到写错符号的那一步，换一道题让我自己试。”</p>')+
- box(1040,238,487,row(1,'谁做了什么游戏？','说出创作昵称和游戏名。')+row(2,'怎么玩？独创在哪儿？','说出操作、目标和一条规则。')+row(3,'主角变成了谁？','说出主角名、伙伴名和它帮上忙的那一步。')));
+add('同桌盲听三十秒',pitch,'lilac',tag('16:30　 /　准备现场演示')+title('把屏幕遮住，同桌能说出你的亮点吗？')+
+ box(78,254,906,'<small style="color:var(--accent)">小澈的 30 秒开场　 /　虚构示范</small><p style="font-size:35px;font-weight:700;line-height:1.67;margin-top:18px">“我是<em>小澈</em>。我用 AI 做了机甲撤离游戏<em>《余焰归航》</em>，主角叫<em>零翼</em>。<br><br>普通模式拿一枚数据芯就能走，挑战模式要带齐两枚并在绿圈守住一秒。<br><br>我还把零翼换成了我的数学学习伙伴。拍下错卷它抓出我总在去括号漏变号，拍过程批改帮我连对两题充满能量！”</p>')+
+ box(1040,238,487,row(1,'切好两个窗口','左边你的游戏，右边换好皮肤的学习伙伴。')+row(2,'背对屏幕听 30 秒','同桌能复述游戏名、独创规则和错因吗？')+row(3,'短片由助教后台收尾','不用你填表，安心准备上台玩给大家看！')));
+add('把你的作品带回家',pitch,'mist',
+ tag('16:40　 /　脱敏打包 & Git 链接')+title('下课带走一条链接，手机也能玩。')+
+ box(78,248,700,row(1,'扫码就能玩你的游戏','上传 Git 开启网页后，爸妈手机点开就能试玩。')+row(2,'学习伙伴连同皮肤一起带走','回家把链接发给家里的 AI，按安装说明即可启动。')+row(3,'隐私 100% 保护','一键脱敏导出，绝不包含真错卷照片和个人记录。'))+
+ box(850,248,670,fig('wing','属于你的作品主页与专属主角',670,382)+'<p style="font-size:29px;margin-top:20px">回家后若想继续拍新错卷，连接家里自己的 Codex 或 API 即可使用。</p>'));
 add('轮到你上台了',pitch,'',
- bg('crane','linear-gradient(90deg,#faf4ee 0%,#faf4eedd 45%,transparent 76%)')+tag('17:05　 /　个人作品发布会')+
+ bg('crane','linear-gradient(90deg,#faf4ee 0%,#faf4eedd 45%,transparent 76%)')+tag('16:45　 /　个人产品发布会')+
  box(78,143,1250,'<h1 style="font-size:93px">大家好，我是……</h1>')+
- box(79,321,915,row(1,'报出创作昵称、游戏名和原创主角名。')+row(2,'放发布片，或亲手演示最精彩的一局。','玩家做什么？怎样才算成功？哪条规则是你想的？')+row(3,'介绍同一个主角的第二个身份。','学习伙伴叫什么？它发现了什么错因，接着怎么练？'))+
- box(78,726,1390,'<p><em>最后说一句，今天最让你意外的瞬间是什么？</em></p>'));
+ box(79,321,915,row(1,'先看发布短片（或直接开场）','报出创作昵称、游戏名和原创主角名。')+row(2,'现场实机试玩最精彩的一局','哪条规则是你定的？怎么赢？')+row(3,'秀出你的专属数学学习伙伴','换了什么皮肤和口吻？它帮你抓住了哪一步错因？'))+
+ box(78,726,1390,'<p><em>最后说一句，今天最让你意外的瞬间是什么？　17:20 领取 Git 链接与脱敏作品包！</em></p>'));
 let index=0;
 const popup=$('popup');
 function fit(){ $('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')' }
@@ -171,5 +172,6 @@ addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='m'){menu($('menu').hidden);return}
  if(!$('menu').hidden){if(e.key==='Escape')menu(false);return}
  let dest=({ArrowRight:index+1,ArrowDown:index+1,PageDown:index+1,' ':index+1,ArrowLeft:index-1,ArrowUp:index-1,PageUp:index-1,Home:0,End:slides.length-1})[e.key];if(dest!==undefined){e.preventDefault();go(dest)}});
+if(location.search.includes('clean'))$('footer').style.display='none';
 fit();go(Math.max(0,Math.min(slides.length-1,parseInt(location.hash.slice(1),10)-1||0)));
 </script></body></html>
